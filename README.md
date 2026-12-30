@@ -4,6 +4,7 @@ Każde danie ma własny katalog w [przepisy/](przepisy/) z plikiem `przepis.md` 
 
 ```text
 przepisy/
+├── szablon.md
 └── spaghetti-al-pomodoro/
     ├── przepis.md
     └── pomidory.svg
@@ -14,6 +15,8 @@ Na stronie głównej znajdziesz alfabetyczny spis przepisów z ilustracjami i ka
 ## Jak działa strona na GitHub Pages
 
 GitHub Pages udostępnia wyłącznie statyczne pliki z `dist/`. Po wysłaniu zmian do `main` [GitHub Actions](.github/workflows/pages.yml) uruchamia testy i generator w Node.js. Generator zamienia pliki `przepis.md` na HTML, wstawia spis przepisów do każdej strony i kopiuje grafiki, style, fonty oraz skrypt do obsługi strony w przeglądarce.
+
+Generator, testy i serwer podglądu znajdziesz w [strona/generator/](strona/generator/). Style, skrypt przeglądarkowy i wspólne ikony są w [strona/zasoby/](strona/zasoby/).
 
 Na hostingu nie trzeba uruchamiać serwera Node.js. Polecenie `yarn start` służy wyłącznie do lokalnego podglądu. Możesz [skonfigurować publikację](#pierwsza-publikacja-na-github-pages) i edytować przepisy bezpośrednio na GitHubie bez instalowania czegokolwiek na komputerze.
 
@@ -33,7 +36,7 @@ Po zapisaniu zmian w Markdownie odśwież stronę w przeglądarce. Po zmianie ge
 
 ## Nowy przepis
 
-1. Utwórz katalog, np. `przepisy/pierogi-ruskie/`. Skopiuj do niego [szablon.md](szablon.md) pod nazwą `przepis.md`.
+1. Utwórz katalog, np. `przepisy/pierogi-ruskie/`. Skopiuj do niego [przepisy/szablon.md](przepisy/szablon.md) pod nazwą `przepis.md`.
 2. Wpisz tytuł po `#` w pierwszym wierszu. Ten tytuł pojawi się w spisie i w menu. Nazwa katalogu decyduje o adresie przepisu.
 3. Uzupełnij pięć pól pod tytułem. Oddziel czas aktywnej pracy od czasu oczekiwania (np. wyrastania lub gotowania). Gdy nie trzeba czekać, wpisz `0 min`. Podaj wydajność, np. „dla 2 osób” albo „4 pizze o średnicy ok. 26 cm”. W polu `Region` wpisz kuchnię, a w polu `Rodzaj posiłku` kategorię taką jak „Deser” lub „Danie główne”.
 4. Zostaw pusty wiersz, wstaw ilustrację i uzupełnij obie listy zgodnie z [zasadami pisania przepisów](AGENTS.md). W krokach powtórz ilości z listy składników. Przy podziale składnika podaj, ile zużywasz za każdym razem.

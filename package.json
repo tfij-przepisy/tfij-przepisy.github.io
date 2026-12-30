@@ -8,8 +8,8 @@
   },
   "scripts": {
     "prestart": "yarn install --frozen-lockfile --ignore-scripts --non-interactive",
-    "start": "node --watch podglad.mjs",
-    "build": "node build.mjs",
+    "start": "node --watch strona/generator/podglad.mjs",
+    "build": "node strona/generator/build.mjs",
     "test": "node --test"
   },
   "dependencies": {

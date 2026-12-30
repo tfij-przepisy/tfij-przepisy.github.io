@@ -188,8 +188,10 @@ export function book(directory = 'przepisy') {
   return { pages, images }
 }
 
+export const assetsDir = resolve(import.meta.dirname, '../zasoby')
+
 export function assets(destination) {
-  cpSync('strona', destination, { recursive: true })
+  cpSync(assetsDir, destination, { recursive: true })
   for (const font of ['lora', 'dm-sans']) {
     const source = 'node_modules/@fontsource-variable/' + font
     cpSync(source + '/index.css', destination + '/' + font + '.css')

@@ -17,7 +17,7 @@ function addRecipe(dir, slug, content) {
 }
 
 test('szablon wyświetla oba czasy, porcje, kategorie, ilustrację i wskazówkę w kroku', () => {
-  const { html } = recipe('test', readFileSync('szablon.md', 'utf8'), new Set(['ilustracja.svg']))
+  const { html } = recipe('test', readFileSync('przepisy/szablon.md', 'utf8'), new Set(['ilustracja.svg']))
   assert.match(html, /<img src="przepisy\/test\/ilustracja.svg"/)
   assert.match(html, /Przygotowanie 10 min/)
   assert.match(html, /Oczekiwanie 15 min \(gotowanie sosu\)/)

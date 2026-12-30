@@ -1,6 +1,6 @@
 # Praca nad przepisami
 
-Zasady obowiązują przy dodawaniu i poprawianiu każdego przepisu, także samodzielnych dodatków. Pisz po polsku. Edytuj `przepisy/<nazwa-dania>/przepis.md`. Zacznij od [szablonu](szablon.md). Pliki w `dist/` generuje skrypt.
+Zasady obowiązują przy dodawaniu i poprawianiu każdego przepisu, także samodzielnych dodatków. Pisz po polsku. Edytuj `przepisy/<nazwa-dania>/przepis.md`. Zacznij od [szablonu](przepisy/szablon.md). Pliki w `dist/` generuje skrypt.
 
 ## Nagłówek
 

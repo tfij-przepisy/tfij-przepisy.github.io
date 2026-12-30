@@ -1,10 +1,10 @@
 import { createServer } from 'node:http'
 import { readFileSync, existsSync, rmSync } from 'node:fs'
-import { extname } from 'node:path'
+import { extname, resolve } from 'node:path'
+import { book, assets, assetsDir, imageTypes } from './build.mjs'
 
-process.chdir(import.meta.dirname)
+process.chdir(resolve(import.meta.dirname, '../..'))
 
-const { book, assets, imageTypes } = await import('./build.mjs')
 const cache = 'node_modules/.podglad'
 rmSync(cache, { recursive: true, force: true })
 assets(cache)
@@ -30,7 +30,8 @@ const server = createServer((req, res) => {
         return res.writeHead(200, { 'Content-Type': imageTypes[extname(file).toLowerCase()] }).end(data)
       }
     } else if (/^(files\/)?[\w.-]+$/.test(file) && types[extname(file)]) {
-      const path = existsSync('strona/' + file) ? 'strona/' + file : cache + '/' + file
+      const source = resolve(assetsDir, file)
+      const path = existsSync(source) ? source : cache + '/' + file
       if (existsSync(path)) {
         const data = readFileSync(path)
         return res.writeHead(200, { 'Content-Type': types[extname(file)] }).end(data)
