@@ -1,0 +1,45 @@
+<svg viewBox="0 0 310 184" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="papier" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" seed="23" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" result="ink"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".54"/></feComponentTransfer>
+      <feComposite in2="ink" operator="in"/>
+      <feBlend in2="ink" mode="soft-light"/>
+    </filter>
+    <pattern id="kratka" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path fill="#ea922d" d="M0 0H36V36H0Z"/>
+      <path fill="#ffdb7b" d="M1 0H36L31 5H8L4 10V30L0 36Z"/>
+      <path fill="#a14a15" d="M4 9Q4 4 10 4H28Q33 4 33 10V27Q33 32 27 32H10Q4 32 4 26Z"/>
+      <path fill="#743015" d="M6 17V9L10 6H28L31 9L25 17Z"/>
+      <path fill="#cc671a" d="M6 13L12 20H25L32 10V27L26 31H10L6 27Z"/>
+      <path fill="#ffb63e" d="M9 29L13 19L23 18L29 27L26 30H12Z"/>
+      <path fill="#ffe698" d="M4 27L12 31H26L32 26L30 33H8Z"/>
+    </pattern>
+    <g id="wierzch">
+      <rect x="1" y="1" width="178" height="142" rx="10" fill="url(#kratka)" stroke="#ffbf50" stroke-width="5"/>
+      <rect width="180" height="144" rx="10" fill="none" stroke="#ad5118" stroke-width="3"/>
+    </g>
+    <g id="bok">
+      <path fill="#863817" d="M0 0H180V18Q180 26 172 26H9Q0 26 0 19Z"/>
+      <path fill="#d97221" d="M1 1H179V18L173 22L147 20L124 23L88 20L71 22L37 20L9 22L2 17Z"/>
+      <path fill="#ffb64f" d="M1 3L26 5L43 2L58 5L88 3L124 6L139 3L177 5L175 14L152 13L139 17L103 14L81 16L66 13L34 16L7 13Z"/>
+      <path fill="#ffe08b" d="M6 5L21 7L37 5L30 11L13 10ZM49 7L71 6L65 11L52 10ZM98 7L116 8L107 11ZM146 6L166 8L153 11Z"/>
+      <path fill="#964015" d="M3 15L33 17L49 14L76 17L106 15L135 18L153 14L178 15L162 17L139 21L103 18L72 20L49 17L30 20ZM18 12l5-3 3 4ZM38 7l4 4-6 1ZM82 8l6 1-3 4ZM121 12l6-4 3 4ZM161 11l5-2 2 4Z"/>
+    </g>
+  </defs>
+  <g filter="url(#papier)">
+    <path fill="#c69a5e" opacity=".45" d="M10 151L89 127L279 143L299 152L241 156L260 160L106 182L43 172L59 168Z"/>
+    <use href="#bok" transform="matrix(.44 .344 0 1 19 90)"/>
+    <use href="#bok" transform="matrix(.99 -.16 0 1 98.2 151.92)"/>
+    <use href="#wierzch" transform="matrix(.99 -.16 .55 .43 19 90)"/>
+    <path fill="#6c2711" opacity=".65" d="M28 94L207 127L233 94L251 106L207 134L156 130L44 106Z"/>
+    <use href="#bok" transform="matrix(-.432 .344 0 1 284 46.36)"/>
+    <path fill="#6a220f" opacity=".47" d="M206 106L284 46V66L279 75L208 134Z"/>
+    <use href="#bok" transform="matrix(1 .202 0 1 26.24 71.92)"/>
+    <use href="#wierzch" transform="matrix(1 .202 -.54 .43 104 10)"/>
+    <path fill="#bc5f17" d="M28 151l7-6 6 4-5 5ZM49 161l3-4 4 5ZM258 159l7-2-3 6ZM278 141l8-6 4 7-6 2Z"/>
+    <path fill="#ffc15f" d="M28 150l7-6 5 4-7 2ZM278 140l8-6 2 4Z"/>
+  </g>
+</svg>

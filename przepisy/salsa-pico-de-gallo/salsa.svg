@@ -1,0 +1,59 @@
+<svg viewBox="0 0 310 184" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="papier" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" seed="23" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" result="ink"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".54"/></feComponentTransfer>
+      <feComposite in2="ink" operator="in"/>
+      <feBlend in2="ink" mode="soft-light"/>
+    </filter>
+    <pattern id="kreski" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path stroke="#263b32" stroke-width="1.5" d="M1 0v5"/>
+    </pattern>
+    <g id="pomidor">
+      <path fill="#b3361c" d="M-13-6L-1-12L14-8L13 7L2 13L-12 8Z"/>
+      <path fill="#e24f2e" d="M-13-6L3-2L2 13L-12 8Z"/>
+      <path fill="#ff8050" d="M-13-6L-1-12L14-8L3-2Z"/>
+      <path fill="#ffc77d" d="M-8-6L-1-10L7-8L-1-7ZM-10-2l3 2-1 6-2-2Z"/>
+    </g>
+    <path id="kolendra" d="M0 0Q-21-3-15-10L-9-9Q-19-19-9-18Q-6-27 0-19Q8-23 4-11Q15-20 12-10Q17-4 0 0"/>
+  </defs>
+  <g filter="url(#papier)">
+    <path fill="#d7bb88" opacity=".5" d="M21 140Q139 124 261 149L223 152L264 157Q123 170 39 151L70 149Z"/>
+    <ellipse cx="121" cy="78" rx="95" ry="34" fill="#314e41" stroke="#759780" stroke-width="8"/>
+    <path fill="#ad311c" d="M32 81L61 51L117 35L177 52L210 84L144 119L63 106Z"/>
+    <use href="#pomidor" transform="translate(63 65) rotate(-14)"/>
+    <use href="#pomidor" transform="translate(91 54) rotate(26)"/>
+    <use href="#pomidor" transform="translate(116 44) rotate(-19)"/>
+    <use href="#pomidor" transform="translate(147 51) rotate(12)"/>
+    <use href="#pomidor" transform="translate(183 64) rotate(22)"/>
+    <use href="#pomidor" transform="translate(47 82) rotate(10)"/>
+    <use href="#pomidor" transform="translate(80 78) rotate(-28)"/>
+    <use href="#pomidor" transform="translate(113 69) rotate(-20)"/>
+    <use href="#pomidor" transform="translate(137 74) rotate(24)"/>
+    <use href="#pomidor" transform="translate(161 77) rotate(-9)"/>
+    <use href="#pomidor" transform="translate(194 86) rotate(8)"/>
+    <use href="#pomidor" transform="translate(65 99) rotate(9)"/>
+    <use href="#pomidor" transform="translate(101 98) rotate(15)"/>
+    <use href="#pomidor" transform="translate(134 101) rotate(-22)"/>
+    <use href="#pomidor" transform="translate(169 98) rotate(-15)"/>
+    <path fill="#edb8bd" stroke="#a64a63" stroke-width="3" d="M54 76l13-6 5 12-13 5ZM82 44l9-4 4 9-9 6ZM95 67l10 3-2 11-11-3ZM119 90l10-6 7 10-10 6ZM153 57l10-7 8 9-11 8ZM176 85l7-9 9 5-6 10Z"/>
+    <g fill="#4a792f">
+      <use href="#kolendra" transform="translate(128 56) rotate(27) scale(1.5)"/>
+      <use href="#kolendra" transform="translate(128 56) rotate(-36)"/>
+      <use href="#kolendra" transform="translate(126 57) rotate(93) scale(.85)"/>
+      <use href="#kolendra" transform="translate(87 88) rotate(-29) scale(.73)"/>
+      <path d="M105 78L128 52L131 55ZM54 63l12-9 4 9-10 4ZM149 93l-5-8 9-7 6 12ZM101 94l7-7 7 3-5 8Z"/>
+    </g>
+    <path fill="#628975" d="M22 78Q119 140 220 78Q207 138 159 149L156 155Q119 163 82 155L79 149Q33 135 22 78"/>
+    <path fill="#395b50" d="M48 128Q163 157 214 87L220 78Q207 138 159 149L156 155Q119 163 82 155L79 149Z"/>
+    <path fill="url(#kreski)" d="M78 144Q171 154 206 104Q186 159 78 144"/>
+    <path d="M26 78C33 121 209 121 216 78" fill="none" stroke="#8ba58b" stroke-width="10" stroke-linecap="round"/>
+    <path d="M25 78C32 117 210 117 217 78M35 102Q120 151 206 102" fill="none" stroke="#ffedc5" stroke-width="3"/>
+    <path fill="#355526" d="M163 157C214 138 208 89 241 88C282 89 269 158 163 157"/>
+    <path fill="#678a34" d="M174 154C214 132 212 90 241 89Q261 88 251 114Q228 147 174 154"/>
+    <path fill="#a7bb4e" d="M201 137L222 103Q229 94 239 96L227 107L222 120Z"/>
+    <path fill="#40562a" d="M228 92Q240 82 251 87Q268 82 274 64L281 68Q276 85 257 92Q268 104 257 114L251 103L242 109L244 99Z"/>
+  </g>
+</svg>

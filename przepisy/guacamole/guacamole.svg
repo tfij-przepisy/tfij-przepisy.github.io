@@ -1,0 +1,46 @@
+<svg viewBox="0 0 310 184" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="papier" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" seed="23" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" result="ink"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".54"/></feComponentTransfer>
+      <feComposite in2="ink" operator="in"/>
+      <feBlend in2="ink" mode="soft-light"/>
+    </filter>
+    <pattern id="kreski" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path stroke="#782e16" stroke-width="1.3" d="M1 0v5"/>
+    </pattern>
+    <path id="listek" d="M0 0Q-21-3-15-10L-9-9Q-19-19-9-18Q-6-27 0-19Q8-23 4-11Q15-20 12-10Q17-4 0 0"/>
+  </defs>
+  <g filter="url(#papier)">
+    <path fill="#d7bb88" opacity=".55" d="M24 144Q136 134 286 148L246 152L267 157Q122 172 45 151L79 150Z"/>
+    <g transform="translate(222 82) rotate(29)">
+      <path fill="#364529" d="M-30-45C-27-87 25-92 35-43C42-9 68 4 58 45C42 102-52 90-52 35Q-50 13-30-45"/>
+      <path fill="#73933e" d="M-33-45C-23-90 22-85 29-46C34-15 58-2 52 36C44 86-52 82-56 34Q-56 15-33-45"/>
+      <path fill="#d3dd64" d="M-29-43C-22-81 17-82 25-43C31-13 54 4 47 35C39 78-49 76-51 32Q-50 12-29-43"/>
+      <path fill="#f3e798" d="M-17-40Q-7-74 10-46C15-9 46 12 35 38C21 67-35 63-40 34Q-41 19-17-40"/>
+      <ellipse cx="0" cy="27" rx="33" ry="31" fill="#a3a43d"/>
+      <circle cy="23" r="30" fill="#9d4927"/>
+      <path fill="#6c3523" d="M-22 44Q23 50 24 6Q43 42 5 53Q-12 55-22 44"/>
+      <path fill="#d68143" d="M-24 28Q-23-3 4-3L16 4Q-4 3-10 22Z"/>
+      <path fill="#ffcb7a" d="M-20 17Q-14 3-3 3L-10 12Z"/>
+    </g>
+    <ellipse cx="112" cy="86" rx="88" ry="31" fill="#95361d" stroke="#ec8046" stroke-width="8"/>
+    <path fill="#758a33" d="M28 89Q30 69 57 64L69 51L85 52Q92 39 108 45L122 42L133 51L151 50L162 60Q188 60 196 89Q165 133 28 89"/>
+    <path fill="#a3bc47" d="M32 89L41 75L60 66L70 54L84 57L104 44L119 48L139 57L154 54L164 67L183 72L189 86L168 94L160 86L148 99L124 103L113 95L98 105L76 99L60 102Z"/>
+    <path fill="#dce57a" d="M46 81L64 68L81 69L66 74L62 82ZM87 57L104 47L124 55L102 53L96 59ZM87 83L106 73L114 81L100 82L95 87ZM129 93L144 77L159 83L145 85L143 92Z"/>
+    <path fill="#bb5874" d="M70 87l9-7 6 8-11 5ZM125 67l7-6 7 3-8 9ZM160 70l8 3-4 6-7-3Z"/>
+    <g fill="#416331">
+      <use href="#listek" transform="translate(108 67) rotate(-52)"/>
+      <use href="#listek" transform="translate(109 67) rotate(12) scale(1.3)"/>
+      <use href="#listek" transform="translate(109 67) rotate(74) scale(.8)"/>
+      <path d="M108 66L139 81L111 64M51 88l4-6 7 3-4 8ZM100 91l7-5 5 7-7 3Z"/>
+    </g>
+    <path fill="#d75c32" d="M21 86Q112 137 203 86Q193 138 149 148L147 155Q113 163 77 155L74 148Q32 138 21 86"/>
+    <path fill="#ab3f22" d="M40 126Q145 156 196 91L203 86Q193 138 149 148L147 155Q113 163 77 155L74 148Z"/>
+    <path fill="url(#kreski)" d="M81 148Q173 150 194 108Q167 157 81 148"/>
+    <path d="M23 86C29 121 195 121 201 86" fill="none" stroke="#ef8451" stroke-width="10" stroke-linecap="round"/>
+    <path d="M23 85C30 117 194 117 201 85M36 108C68 136 162 133 190 106" fill="none" stroke="#ffe2ab" stroke-width="3"/>
+  </g>
+</svg>

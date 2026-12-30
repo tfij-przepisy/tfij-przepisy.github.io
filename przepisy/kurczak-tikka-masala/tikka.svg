@@ -1,0 +1,83 @@
+<svg viewBox="0 0 310 184" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="papier" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" seed="23" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" result="ink"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".54"/></feComponentTransfer>
+      <feComposite in2="ink" operator="in"/>
+      <feBlend in2="ink" mode="soft-light"/>
+    </filter>
+    <g id="kawalek">
+      <path fill="#962817" d="M-23 4L-18-10L-2-17L15-12L24 0L16 11L-11 14Z"/>
+      <path fill="#cf4520" d="M-19-2L-15-9L-3-15L14-10L20-1L11 7L-8 8Z"/>
+      <path fill="#ff8c35" d="M-18-3L-9-12L2-13L14-7L5-6L-1-2L-11-3Z"/>
+      <path fill="#813412" d="M-9-9l7-4 5 3-9 3ZM9-3l6 1-4 4-6-2Z"/>
+    </g>
+    <path id="listek" fill="#437733" d="M0 0Q-21-3-15-10L-9-9Q-19-19-9-18Q-6-27 0-19Q8-23 4-11Q15-20 12-10Q17-4 0 0"/>
+    <linearGradient id="miedz">
+      <stop stop-color="#732814"/>
+      <stop offset=".13" stop-color="#ce5528"/>
+      <stop offset=".3" stop-color="#ffa671"/>
+      <stop offset=".38" stop-color="#ffd1a0"/>
+      <stop offset=".5" stop-color="#dc6635"/>
+      <stop offset=".77" stop-color="#8f301b"/>
+      <stop offset=".93" stop-color="#e77b46"/>
+      <stop offset="1" stop-color="#682617"/>
+    </linearGradient>
+    <pattern id="mlotkowanie" width="25" height="19" patternUnits="userSpaceOnUse" patternTransform="rotate(-4)">
+      <path fill="#672212" opacity=".38" d="M1 3Q6-2 12 3L10 8L4 9ZM14 2Q19 0 24 4L22 8L15 7ZM7 13Q12 8 18 12L15 17L9 18ZM0 12L5 11L6 15L2 17H0ZM25 12L21 11L19 15L25 17Z"/>
+      <path fill="#ffebbc" opacity=".65" d="M3 7L9 6L12 3L10 9H5ZM15 6L22 5L24 4L22 8H17ZM8 15L14 15L18 12L16 17L11 18Z"/>
+    </pattern>
+    <path id="korpus" d="M51 69C53 124 90 155 155 155S257 124 259 69Z"/>
+    <path id="rant" d="M52 69C54 121 256 121 258 69"/>
+    <path id="ucho" d="M73 56C60 21 15 14 12 48C10 72 35 89 65 96"/>
+    <g id="uchwyt" fill="none" stroke-linecap="round">
+      <use href="#ucho" stroke="#572619" stroke-width="15"/>
+      <use href="#ucho" stroke="#bb6d23" stroke-width="11"/>
+      <use href="#ucho" stroke="#edb64b" stroke-width="7" y="-2"/>
+      <path stroke="#fff1a7" stroke-width="3" d="M14 36Q27 8 58 33M13 57Q22 77 48 85"/>
+    </g>
+    <g id="nit">
+      <path fill="#663117" d="M47 84L67 84L80 108L66 114L51 105Z"/>
+      <path fill="#dda03c" d="M48 83L65 86L77 105L67 110L54 102Z"/>
+      <circle cx="64" cy="97" r="6" fill="#99501e"/>
+      <circle cx="63" cy="95" r="4" fill="#ffe38d"/>
+    </g>
+  </defs>
+  <g filter="url(#papier)">
+    <path fill="#d7bb88" opacity=".55" d="M39 150Q141 140 271 151L244 155L263 160Q133 173 51 157L82 155Z"/>
+    <ellipse cx="155" cy="152" rx="60" ry="8" fill="#773019"/>
+    <use href="#uchwyt"/>
+    <use href="#uchwyt" transform="translate(310) scale(-1 1)"/>
+    <use href="#korpus" fill="url(#miedz)" stroke="#612515" stroke-width="3"/>
+    <use href="#korpus" fill="url(#mlotkowanie)"/>
+    <path fill="#6a1e10" opacity=".55" d="M63 109Q131 172 245 106C211 167 105 170 63 109"/>
+    <ellipse cx="155" cy="69" rx="103" ry="41" fill="#746760" stroke="#652819" stroke-width="6"/>
+    <ellipse cx="155" cy="69" rx="103" ry="41" fill="none" stroke="#ffeaca" stroke-width="3"/>
+    <g transform="translate(23.25 5) scale(.85 1)">
+      <ellipse cx="155" cy="64" rx="117" ry="36" fill="#962817"/>
+      <ellipse cx="155" cy="70" rx="111" ry="32" fill="#cf4520"/>
+      <path fill="#ff8c35" d="M54 76Q75 43 135 48L89 62ZM155 95L232 74L207 88Z"/>
+      <use href="#kawalek" transform="translate(100 50) rotate(-12)"/>
+      <use href="#kawalek" transform="translate(147 43) scale(1.2)"/>
+      <use href="#kawalek" transform="translate(193 46) rotate(21)"/>
+      <use href="#kawalek" transform="translate(226 68) scale(.9)"/>
+      <use href="#kawalek" transform="translate(77 70) scale(.8)"/>
+      <use href="#kawalek" transform="translate(116 73) rotate(14)"/>
+      <use href="#kawalek" transform="translate(161 69) rotate(-8) scale(1.15)"/>
+      <use href="#kawalek" transform="translate(194 81) scale(.8)"/>
+      <path fill="#a12317" stroke="#f74924" stroke-width="5" d="M78 52l18 1 4 16-21-2ZM178 74l18-6 7 11-21 7ZM158 37l21 6-8 12-18-8Z"/>
+      <path fill="#417426" stroke="#82a537" stroke-width="4" d="M113 63l17 5-4 12-21-6ZM212 58l16 1 4 10-16 3ZM108 37l11-3 5 9-14 3Z"/>
+      <use href="#listek" transform="translate(143 57) rotate(-34) scale(1.3)"/>
+      <use href="#listek" transform="translate(143 57) rotate(53)"/>
+      <use href="#listek" transform="translate(194 51) rotate(88) scale(.8)"/>
+      <use href="#listek" transform="translate(142 88) rotate(80) scale(.6)"/>
+    </g>
+    <use href="#rant" fill="none" stroke="#74381f" stroke-width="12"/>
+    <use href="#rant" fill="none" stroke="#c5b197" stroke-width="8" y="-1"/>
+    <use href="#rant" fill="none" stroke="#fff7df" stroke-width="3" y="-3"/>
+    <use href="#nit"/>
+    <use href="#nit" transform="translate(310) scale(-1 1)"/>
+  </g>
+</svg>

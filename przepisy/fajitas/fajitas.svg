@@ -1,0 +1,65 @@
+<svg viewBox="0 0 310 184" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="papier" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" seed="23" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" result="ink"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".54"/></feComponentTransfer>
+      <feComposite in2="ink" operator="in"/>
+      <feBlend in2="ink" mode="soft-light"/>
+    </filter>
+    <pattern id="kreski" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path stroke="#211d1a" stroke-width="2" d="M1 0v5"/>
+    </pattern>
+    <g id="kurczak">
+      <path fill="#9e421d" d="M-34 2l6-10Q-9-13 9-9L31-5l4 10-9 5Q-4 5-23 11l-10-3Z"/>
+      <path fill="#ed9846" d="M-34 2l7-10Q-2-16 31-5l-6 10Q-4-1-26 7Z"/>
+      <path fill="#ffda91" d="M-31 1l5-8 21-3-7 4-10 1-4 5ZM11-6l14 3-4 3Z"/>
+      <path fill="#803719" d="M-19-9l5-1 5 10-4-2ZM-3-10l4 1 4 9-5-3ZM13-8l4 1 4 9-4-3Z"/>
+    </g>
+    <g id="papryka">
+      <path d="M-41 4Q-23-20 1-12T42 0L37 10Q25 12 0 1T-34 11Z"/>
+      <path fill="#ffe5a0" opacity=".7" d="M-34 1Q-20-17-1-10L-17-8Z"/>
+      <path fill="#602316" opacity=".45" d="M-4-4Q25 7 42 0L37 10Q27 12-4-4"/>
+    </g>
+    <g id="cebula" fill="none">
+      <path stroke="#a94d64" stroke-width="10" d="M-24-9Q-3 23 25-8"/>
+      <path stroke="#ffd0b6" stroke-width="4" d="M-24-11Q-3 19 25-10"/>
+    </g>
+    <path id="kolendra" d="M0 0Q-19-2-13-9L-8-8Q-15-17-8-16Q-5-25 0-17Q6-19 4-10Q12-17 11-9Q14-5 0 0" fill="#699235"/>
+  </defs>
+  <g filter="url(#papier)">
+    <path fill="#d2b37d" opacity=".48" d="M18 146Q79 130 241 145L277 156L243 155L260 161Q166 171 46 154L65 151Z"/>
+    <path fill="#393931" fill-rule="evenodd" d="M185 59L267 16C292 6 305 28 281 37L204 74ZM259 29Q286 14 283 25Q281 30 261 33Z"/>
+    <path fill="#787563" d="M207 49L262 21L252 30L210 55Z"/>
+    <path fill="#37352e" d="M25 86L13 79Q10 77 17 74L39 70L226 87Q225 153 126 155Q29 154 25 86"/>
+    <path fill="url(#kreski)" d="M41 120Q151 170 224 91Q214 153 129 154Q62 155 41 120"/>
+    <ellipse cx="126" cy="87" rx="100" ry="53" fill="#26261f" stroke="#656052" stroke-width="5"/>
+    <use href="#papryka" fill="#e54523" transform="translate(86 61) rotate(-23)"/>
+    <use href="#papryka" fill="#739535" transform="translate(154 54) rotate(13)"/>
+    <use href="#cebula" transform="translate(123 48) rotate(168)"/>
+    <use href="#kurczak" transform="translate(170 65) rotate(21)"/>
+    <use href="#papryka" fill="#ffba19" transform="translate(77 78) rotate(-21)"/>
+    <use href="#papryka" fill="#eb5026" transform="translate(155 78) rotate(-10)"/>
+    <use href="#kurczak" transform="translate(107 65) rotate(-29)"/>
+    <use href="#cebula" transform="translate(187 90) rotate(-22)"/>
+    <use href="#papryka" fill="#739332" transform="translate(107 94) rotate(-8)"/>
+    <use href="#kurczak" transform="translate(69 92) rotate(27) scale(.9)"/>
+    <use href="#papryka" fill="#ffb919" transform="translate(164 108) rotate(160)"/>
+    <use href="#cebula" transform="translate(96 111) rotate(14)"/>
+    <use href="#kurczak" transform="translate(153 89) rotate(-22)"/>
+    <use href="#papryka" fill="#ed4924" transform="translate(122 115) rotate(170)"/>
+    <use href="#kurczak" transform="translate(122 104) rotate(16) scale(.87)"/>
+    <use href="#kolendra" transform="translate(75 82) rotate(-42)"/>
+    <use href="#kolendra" transform="translate(133 80) rotate(14)"/>
+    <use href="#kolendra" transform="translate(133 80) rotate(-65) scale(.77)"/>
+    <use href="#kolendra" transform="translate(184 108) rotate(46) scale(.8)"/>
+    <path fill="#aaa38d" d="M33 105Q81 150 178 130Q89 157 33 105"/>
+    <g transform="translate(235 124) rotate(-17)">
+      <path fill="#4a682e" d="M-42 0L0-17L42 0Q39 40 0 40Q-35 39-42 0"/>
+      <path fill="#fff1ba" d="M-42 0L0-17L42 0Q31 33 0 33Q-29 33-42 0"/>
+      <path fill="#a5bb47" d="M-37-1L0-14L33-2L0 0ZM-35 2L-5 3L-25 16ZM-21 19L-5 6L-11 27ZM-7 28L0 5L8 28ZM12 27L5 5L23 19ZM26 16L7 3L36 2Z"/>
+      <path fill="#dee377" d="M-30-2L0-13L-7-5ZM-16 18L-9 12L-13 22ZM11 10L21 18L17 20Z"/>
+    </g>
+  </g>
+</svg>

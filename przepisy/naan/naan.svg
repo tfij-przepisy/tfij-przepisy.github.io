@@ -1,0 +1,39 @@
+<svg viewBox="0 0 310 184" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="papier" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" seed="23" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" result="ink"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".54"/></feComponentTransfer>
+      <feComposite in2="ink" operator="in"/>
+      <feBlend in2="ink" mode="soft-light"/>
+    </filter>
+    <g id="babel">
+      <path fill="#dc8b37" d="M-16 3Q-7-17 10-9L18 1Q7 14-16 3"/>
+      <path fill="#96461e" d="M-14 3Q-4-10 5-7L11-4L7 3L0 2L-5 6Z"/>
+      <path fill="#572517" d="M-8 2L-3-4L5-4L3 0Z"/>
+    </g>
+    <g id="naan">
+      <path fill="#9f5128" d="M-117 12Q-133-8-91-30Q-45-53 34-48C133-42 151 26 58 47Q-58 67-117 12"/>
+      <path fill="#e69e46" d="M-120 6Q-133-13-91-34Q-45-61 34-55C119-55 151 11 67 38Q-48 65-120 6"/>
+      <path fill="#ffdb83" d="M-110 0Q-120-14-77-32L-39-45Q-25-57 24-51Q68-45 78-36Q132-11 84 19L51 32Q8 50-42 31Q-96 30-110 0"/>
+      <path fill="#fff1bc" d="M-101-9Q-57-47 8-46L-36-35L-60-19L-87-19ZM23 30Q77 12 95-5Q88 21 23 30"/>
+      <use href="#babel" x="-76" y="-6"/>
+      <use href="#babel" transform="translate(-29 -28) scale(1.3 .8)"/>
+      <use href="#babel" transform="translate(-41 14) scale(.7)"/>
+      <use href="#babel" transform="translate(24 18) rotate(-8)"/>
+      <use href="#babel" transform="translate(56 -24) scale(.6)"/>
+      <use href="#babel" transform="translate(81 -2) scale(.8 1.2)"/>
+      <path fill="#be6422" d="M-95 6l12 2-3 3ZM-56-20l8-4 4 5ZM-34-4l14 3-9 5ZM-9 24l5 4-12 1ZM46-6l11 1-7 6ZM6-36l18 3-11 4Z"/>
+    </g>
+  </defs>
+  <g filter="url(#papier)">
+    <path fill="#d7bb88" opacity=".55" d="M24 144Q136 134 286 148L246 152L267 157Q122 172 45 151L79 150Z"/>
+    <use href="#naan" transform="translate(148 105) rotate(4)"/>
+    <use href="#naan" transform="translate(157 87) rotate(-8)"/>
+    <use href="#naan" transform="translate(149 71) rotate(3)"/>
+    <path fill="#ffba29" d="M113 73L134 59L177 58L199 69L178 74L186 82L146 77L122 83Z"/>
+    <path fill="#ffdf4f" d="M132 54L171 61V72L158 77L132 69Z"/>
+    <path fill="#fff4b1" d="M132 54L146 48L178 55L162 63Z"/>
+  </g>
+</svg>

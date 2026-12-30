@@ -1,0 +1,37 @@
+<svg viewBox="0 0 310 184" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="papier" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" seed="23" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" result="ink"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".54"/></feComponentTransfer>
+      <feComposite in2="ink" operator="in"/>
+      <feBlend in2="ink" mode="soft-light"/>
+    </filter>
+    <pattern id="kreski" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path stroke="#271215" stroke-width="1.7" d="M1 0v5"/>
+    </pattern>
+    <g id="kawalek">
+      <path fill="#38191a" d="M0 0l58-33 102 22-2 42-56 37-41-9-9-4-48-11Z"/>
+      <path fill="#6c3023" d="M1 1l101 23-1 40-28-5-7-4-8 1L4 41Z"/>
+      <path fill="#4a201c" d="M103 24l56-34-2 37-54 35Z"/>
+      <path fill="url(#kreski)" d="M4 23l44 16 15-3 15 13 24 6 16-23 23-8 16-24v30l-55 36L4 42Z"/>
+      <path fill="#2c1214" d="M9 10l16 5-4 9-9-2Zm24 23 9-3 8 6-7 9-10-4Zm25-9 12-1 2 11-7 4-9-6Zm24 15 14 2-3 14-13-6Zm31-13 12-6-3 12-10 5Zm24-9 6-9 9 2-4 9-9 4Z"/>
+      <path fill="#aa5434" d="M8 28l10 4 2 5-9-2Zm20-10 7 3-2 4-5-2Zm18 5 7 4-5 4-7-4Zm6 17 10 5-2 4-7-3Zm24-10 14 3-6 4-9-1Zm33 13 10-4-5 7-6 2Zm18-21 7-6-2 7-6 4Z"/>
+      <path fill="#e69c6a" d="M11 12l9 3-6 1Zm24 22 6-2 3 2-8 2Zm25-8 7-1-5 4Zm24 15 8 2-6 1Zm57-27 4-4-1 5Z"/>
+      <path fill="#54211a" d="M-1 0l57-34 25 6 5-1 47 12 9-1 19 6-2 6-52 33-10 1-28-9-8 1-25-8-6 1L1 5Z"/>
+      <path fill="#a34a2c" d="M0 0l57-33 25 6 7-1 43 12 9-1 19 6-58 36-32-9-7 1-26-8-7 1Z"/>
+      <path fill="#c56b42" d="M3 0l37-21 15 7-15 2-1 8-15 8Zm46-21 9-10 25 6-10 8-9-3Zm10 29 5-10 22-1 11 8-6 5 9 10Zm38-26 27 4-9 6-23-1Zm20 19 18-11 13 1-11 7-7-2Z"/>
+      <path fill="none" stroke="#572318" stroke-width="2.3" stroke-linejoin="round" d="M41-24l16 9-15 4-2 8-14 3 5 9M58-15l13-3 8 5 15-2 7-9M80-13l6 9-23 1-6 10-12 5M87-4l11 9-5 5 9 14M98 5l15-3 6-10 11-1 5-7M113 2l11 3 8-1"/>
+      <path fill="#f3b77f" d="M6-1l24-14-4 6-8 2-5 6Zm39-11 9-3-7 5-4 6Zm9-12 5-6 17 5-13-1ZM64 0l17-2-4 3-9 1-7 4Zm35-17 8-2 12 4Zm2 24 11-3-3 4-7 2Zm25-12 6-3 11-2-9 5Z"/>
+    </g>
+  </defs>
+  <g filter="url(#papier)">
+    <path fill="#c29c72" opacity=".42" d="M9 132l75-18 205 23-19 7 28 3-79 22-43-3-55-8-72-6 17-5Z"/>
+    <use href="#kawalek" transform="translate(24 86)"/>
+    <use href="#kawalek" transform="translate(35 48) rotate(-4 80 0)"/>
+    <use href="#kawalek" transform="translate(289 100) scale(-.97 1)"/>
+    <path fill="#572518" d="M26 143l7-4 6 6-8 3Zm21 10 5-3 2 6-8 1Zm23 3 10-3 4 8-11 1Zm42 11 6-5 4 5-8 3Zm150-14 6-6 5 6-7 4Zm18-12 4-4 4 3-4 4Zm-31 22 3-5 5 3-3 4Z"/>
+    <path fill="#b56036" d="M26 143l7-5 5 4-7 2Zm44 13 10-4 3 5-9 1Zm192-4 6-6 3 4-6 3Z"/>
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+<svg viewBox="0 0 310 184" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="papier" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" seed="23" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" result="ink"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".54"/></feComponentTransfer>
+      <feComposite in2="ink" operator="in"/>
+      <feBlend in2="ink" mode="soft-light"/>
+    </filter>
+    <pattern id="kreski" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path stroke="#762d1b" stroke-width="1.5" d="M1 0v5"/>
+    </pattern>
+    <g id="ziarna">
+      <path d="M0 0Q-11-3-10-19Q0-13 0 0M1-4Q1-16 12-22Q11-9 1-4" fill="#d79c39"/>
+      <path d="M-3-5L-14-29M5-11L16-33" stroke="#ad712b" fill="none"/>
+    </g>
+    <g id="klos">
+      <path d="M0 82Q-3 27 1-61" fill="none" stroke="#a57a34" stroke-width="2"/>
+      <use href="#ziarna"/>
+      <use href="#ziarna" y="-13"/>
+      <use href="#ziarna" y="-26"/>
+      <use href="#ziarna" y="-39"/>
+      <path d="M1-52Q-5-61 2-75Q7-61 1-52" fill="#e2b054"/>
+    </g>
+  </defs>
+  <g filter="url(#papier)">
+    <path fill="#d7bb88" opacity=".55" d="M33 153Q125 134 268 155L230 158L248 162Q114 173 51 158L78 156Z"/>
+    <use href="#klos" transform="translate(217 78) rotate(25)"/>
+    <use href="#klos" transform="translate(237 101) rotate(51) scale(.93)"/>
+    <ellipse cx="136" cy="79" rx="97" ry="32" fill="#893920" stroke="#db6539" stroke-width="8"/>
+    <path fill="#f3ce8f" d="M53 88C55 47 89 21 135 21C187 18 215 54 219 90Q154 136 53 88"/>
+    <path fill="#ffe8b7" d="M54 87C60 35 108 12 164 26C204 42 204 81 158 89Q103 100 54 87"/>
+    <path fill="#fffae7" d="M70 68Q78 38 119 31L106 38L116 39Q96 44 88 55L89 49ZM133 32l10-3 8 4-14 3Z"/>
+    <path fill="none" stroke="#c28f50" stroke-width="2" d="M168 54l5 4m-19 18l4 1m-56-9l4-3m78 4q7 2 9-5M130 48l3-1"/>
+    <path fill="#d65732" d="M36 81Q136 128 236 81Q222 143 177 151L174 157Q136 165 98 157L95 151Q49 139 36 81"/>
+    <path fill="#ac3e23" d="M56 126Q176 162 215 91L236 81Q223 143 177 151L174 157Q136 165 98 157L95 151Z"/>
+    <path fill="url(#kreski)" d="M100 149Q189 151 229 94Q209 158 100 149"/>
+    <path d="M36 79C42 116 227 116 236 79" fill="none" stroke="#ef8451" stroke-width="10" stroke-linecap="round"/>
+    <path d="M38 78C44 110 226 110 234 78M48 101C79 129 196 129 224 101" fill="none" stroke="#ffe2ab" stroke-width="3"/>
+    <path fill="#fd9862" d="M61 114L77 120L89 135Q73 130 61 114"/>
+  </g>
+</svg>
