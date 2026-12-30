@@ -87,13 +87,16 @@ export function recipe(slug, source, images = new Set(), sources) {
     </section>`
   }).join('\n')
 
+  const categoryLine = categories.length ? `<p class="categories">${categories.join(' · ')}</p>` : ''
   return {
     title: heading.text,
     url: recipeUrl(slug),
+    drawing,
+    categoryLine,
     html: `<header class="recipe-header">
       <div>
         <h1>${escape(heading.text)}</h1>
-        ${categories.length ? `<p class="categories">${categories.join(' · ')}</p>` : ''}
+        ${categoryLine}
         <div class="meta">${meta.join('')}
           <button type="button" class="print">${icon('drukuj')}Drukuj</button>
         </div>
@@ -105,24 +108,26 @@ export function recipe(slug, source, images = new Set(), sources) {
   }
 }
 
-function page(recipes, current) {
+function recipeIndex(recipes) {
+  const items = recipes.map(r => `<li>
+    <a href="${r.url}">
+      <span class="thumbnail" aria-hidden="true">${r.drawing || icon('zakladka')}</span>
+      <div><h2>${escape(r.title)}</h2>${r.categoryLine}</div>
+      ${icon('strzalka')}
+    </a>
+  </li>`).join('\n')
+  return `<main class="recipe-index">
+    <h1><img src="garnek.svg" alt="">Moje przepisy</h1>
+    ${items ? `<ul>${items}</ul>` : '<p>Dodaj pierwszy plik przepisy/nazwa-dania/przepis.md.</p>'}
+  </main>`
+}
+
+function recipePage(recipes, current) {
   const links = recipes.map(r => `<a href="${r.url}"${r === current ? ' aria-current="page"' : ''}>
     ${icon('zakladka')}<span>${escape(r.title)}</span>${icon('strzalka')}
   </a>`).join('\n')
   const brand = '<a class="brand" href="./"><img src="garnek.svg" alt="">Moje przepisy</a>'
-  return `<!doctype html>
-<html lang="pl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <title>${current ? escape(current.title) + ' · ' : ''}Moje przepisy</title>
-  <link rel="icon" href="garnek.svg">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="strona.js"></script>
-</head>
-<body>
-  <header class="mobile">
+  return `<header class="mobile">
     <button aria-label="Otwórz menu" aria-controls="menu" aria-expanded="false">${icon('menu')}</button>
     ${brand}
   </header>
@@ -135,9 +140,25 @@ function page(recipes, current) {
   </aside>
   <div class="shade"></div>
   <main>
-    ${current?.html ?? '<h1>Moje przepisy</h1><p>Dodaj pierwszy plik przepisy/nazwa-dania/przepis.md.</p>'}
+    ${current.html}
   </main>
-  <template id="tip">${icon('pomysl')}</template>
+  <template id="tip">${icon('pomysl')}</template>`
+}
+
+function page(recipes, current) {
+  return `<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>${current ? escape(current.title) + ' · ' : ''}Moje przepisy</title>
+  <link rel="icon" href="garnek.svg">
+  <link rel="stylesheet" href="style.css">
+  ${current ? '<script defer src="strona.js"></script>' : ''}
+</head>
+<body>
+  ${current ? recipePage(recipes, current) : recipeIndex(recipes)}
 </body>
 </html>`
 }
@@ -162,7 +183,7 @@ export function book(directory = 'przepisy') {
     recipe(slug, source, localImages, sources))
   recipes.sort((a, b) => a.title.localeCompare(b.title, 'pl'))
   const pages = new Map()
-  pages.set('index.html', page(recipes, recipes[0]))
+  pages.set('index.html', page(recipes))
   for (const r of recipes) pages.set(decodeURIComponent(r.url), page(recipes, r))
   return { pages, images }
 }

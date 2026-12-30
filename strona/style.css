@@ -77,6 +77,36 @@ main {
   padding: 0 clamp(32px, 5vw, 90px) 60px;
 }
 main > * { max-width: 1060px; margin-inline: auto }
+.recipe-index { margin-left: 0 }
+.recipe-index h1 {
+  display: flex;
+  align-items: center;
+  gap: .38em;
+  padding-block: clamp(24px, 4vw, 48px);
+}
+.recipe-index h1 img { width: 1.15em }
+.recipe-index ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 410px), 1fr));
+  column-gap: 4%;
+  padding: 0;
+  list-style: none;
+}
+.recipe-index li { border-top: 1px solid var(--rule) }
+.recipe-index a {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 20px);
+  height: 100%;
+  padding: 16px 8px;
+  text-decoration: none;
+}
+.recipe-index a:hover, .recipe-index a:focus-visible { background: var(--linen) }
+.thumbnail { display: grid; place-items: center; flex: none; width: 23%; color: var(--clay) }
+.thumbnail img { width: 100%; height: clamp(60px, 17vw, 84px); object-fit: contain }
+.recipe-index h2 { font-size: clamp(1.1rem, 3vw, 1.35rem) }
+.recipe-index .categories { margin-top: 5px; font-size: .82rem; line-height: 1.4 }
+.recipe-index a > .icon { margin-left: auto; color: var(--olive) }
 .recipe-header {
   display: flex;
   align-items: center;

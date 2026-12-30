@@ -9,7 +9,7 @@ przepisy/
     └── pomidory.svg
 ```
 
-Strona główna otwiera pierwszy przepis w kolejności alfabetycznej. Pozostałe wybierzesz z lewego menu lub z przycisku ☰ na telefonie.
+Na stronie głównej znajdziesz alfabetyczny spis przepisów z ilustracjami i kategoriami. Po otwarciu przepisu możesz wybrać inne danie z lewego menu lub użyć przycisku ☰ na telefonie. Kliknij „Moje przepisy”, żeby wrócić do spisu.
 
 ## Jak działa strona na GitHub Pages
 
@@ -34,7 +34,7 @@ Po zapisaniu zmian w Markdownie odśwież stronę w przeglądarce. Po zmianie ge
 ## Nowy przepis
 
 1. Utwórz katalog, np. `przepisy/pierogi-ruskie/`. Skopiuj do niego [szablon.md](szablon.md) pod nazwą `przepis.md`.
-2. Wpisz tytuł po `#` w pierwszym wierszu. Ten tytuł pojawi się w menu. Nazwa katalogu decyduje o adresie przepisu.
+2. Wpisz tytuł po `#` w pierwszym wierszu. Ten tytuł pojawi się w spisie i w menu. Nazwa katalogu decyduje o adresie przepisu.
 3. Uzupełnij pięć pól pod tytułem. Oddziel czas aktywnej pracy od czasu oczekiwania (np. wyrastania lub gotowania). Gdy nie trzeba czekać, wpisz `0 min`. Podaj wydajność, np. „dla 2 osób” albo „4 pizze o średnicy ok. 26 cm”. W polu `Region` wpisz kuchnię, a w polu `Rodzaj posiłku` kategorię taką jak „Deser” lub „Danie główne”.
 4. Zostaw pusty wiersz, wstaw ilustrację i uzupełnij obie listy zgodnie z [zasadami pisania przepisów](AGENTS.md). W krokach powtórz ilości z listy składników. Przy podziale składnika podaj, ile zużywasz za każdym razem.
 5. Wskazówki są opcjonalne. Cytat z poradą do konkretnego kroku wstaw bezpośrednio pod nim, z wcięciem do poziomu tekstu kroku. Przykład znajdziesz w szablonie.

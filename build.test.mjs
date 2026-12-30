@@ -119,7 +119,7 @@ test('linki do dodatku nie wstawiają jego treści, nawet w nagłówku i samodzi
   assert.match(pages.get('przepis-sos.html'), /Pomidory[\s\S]*Zblenduj/)
 })
 
-test('menu powstaje z katalogów, także dla podścieżki GitHub Pages', t => {
+test('strona główna zawiera jeden alfabetyczny spis, a przepisy mają menu', t => {
   const dir = collection(t)
   assert.match(book(dir).pages.get('index.html'), /Dodaj pierwszy plik/)
   addRecipe(dir, 'a', '# Żurek')
@@ -127,15 +127,21 @@ test('menu powstaje z katalogów, także dla podścieżki GitHub Pages', t => {
   writeFileSync(join(dir, 'a', 'notatki.md'), 'Pomiń')
   const { pages: files } = book(dir)
   assert.equal(files.size, 3)
-  assert.match(files.get('index.html'), /<h1>Łazanki<\/h1>/)
-  for (const html of files.values()) {
+  const index = files.get('index.html')
+  assert.match(index, /<title>Moje przepisy<\/title>/)
+  assert.match(index, /<h1>.*Moje przepisy<\/h1>/)
+  assert.doesNotMatch(index, /<aside|class="mobile"|aria-current|recipe-header|strona\.js/)
+  assert.deepEqual([...index.matchAll(/<a href="([^"]+)">[\s\S]*?<h2>(.*?)<\/h2>/g)]
+    .map(([, url, title]) => [url, title]), [
+    [`przepis-${encodeURIComponent('łazanki z kapustą')}.html`, 'Łazanki'],
+    ['przepis-a.html', 'Żurek']
+  ])
+  checkLinks({ pages: files })
+  for (const [file, html] of files) {
+    if (file === 'index.html') continue
+    assert.match(html, /<a class="brand" href="\.\/"/)
     assert.match(html, /<nav[^>]*>[\s\S]*Łazanki[\s\S]*Żurek[\s\S]*<\/nav>/)
     assert.equal(html.match(/aria-current="page"/g).length, 1)
-    for (const [, href] of html.matchAll(/href="(przepis-[^"]+)"/g)) {
-      const url = new URL(href, 'https://example.org/ksiazka/')
-      assert.ok(url.pathname.startsWith('/ksiazka/'))
-      assert.ok(files.has(decodeURIComponent(url.pathname.slice('/ksiazka/'.length))))
-    }
   }
 })
 
@@ -154,8 +160,9 @@ test('ilustracja i zdjęcia są przypisane do konkretnego przepisu', t => {
     const html = pages.get(`przepis-${slug}.html`)
     const prefix = 'przepisy/' + encodeURIComponent(slug)
     assert.ok(html.includes(`src="${prefix}/rysunek.svg"`))
+    assert.ok(pages.get('index.html').includes(`src="${prefix}/rysunek.svg"`))
     assert.ok(html.includes(`src="${prefix}/krok%201.jpg"`))
     assert.equal(readFileSync(images.get(`przepisy/${slug}/rysunek.svg`), 'utf8'), slug)
   }
-  assert.equal(pages.get('index.html'), pages.get('przepis-barszcz.html'))
+  assert.doesNotMatch(pages.get('index.html'), /krok%201.jpg/)
 })
