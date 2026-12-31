@@ -1,0 +1,67 @@
+<svg viewBox="0 0 310 184" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="papier" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" seed="23" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="ink"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".54"/></feComponentTransfer>
+      <feComposite in2="ink" operator="in"/>
+      <feBlend in2="ink" mode="soft-light"/>
+    </filter>
+    <g id="fasola">
+      <path fill="#551925" d="M-14 3C-18-9-3-13 8-8S14 13 3 8Q0 3-5 7Q-11 10-14 3"/>
+      <path fill="#932330" d="M-13 0Q-13-12 6-7Q16-2 9 5Q6 6 1 1Q-11 8-13 0"/>
+      <path fill="#ef8664" d="M-10-2Q-8-8 2-6L-5-3Z"/>
+    </g>
+    <g id="kukurydza">
+      <path fill="#e38b0b" d="M-6-4Q-4-7 5-5Q9-2 3 6L-3 5Z"/>
+      <path fill="#ffda38" d="M-6-4L4-5L2 3L-4 4Z"/>
+      <path fill="#fff3a7" d="M-5-4L2-5L-4 0Z"/>
+    </g>
+    <g id="papryka">
+      <path fill="#8f2416" d="M-10-6L7-9L11 5L-5 10Z"/>
+      <path fill="#fc4621" d="M-10-6L7-9L8 1L-7 6Z"/>
+      <path fill="#ff9a51" d="M-9-5L5-8L-5-3L-6 2Z"/>
+    </g>
+    <pattern id="mieso" width="57" height="37" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+      <rect width="57" height="37" fill="#b53a19"/>
+      <path fill="#813014" d="M1 7L9 2L19 5L24 15L15 21L3 17ZM26 21L34 16L45 22L42 34L29 32ZM40 2L54 5L52 15L42 13Z"/>
+      <path fill="#ce5a21" d="M0 10L10 3L19 6L14 12L4 13ZM24 23L32 16L40 19L37 26ZM44 2L51 1L55 7L48 9ZM7 28L13 22L24 28L16 36Z"/>
+      <path fill="#ff9c45" d="M5 8L10 4L14 6ZM28 22L35 18L32 22ZM29 6L36 3L34 9ZM46 30L54 27L51 33Z"/>
+    </pattern>
+  </defs>
+  <g filter="url(#papier)">
+    <path fill="#c6a06b" opacity=".44" d="M18 146Q87 125 253 147L294 157L253 156L270 163Q120 177 37 154L65 153Z"/>
+    <path fill="#174949" d="M75 132L190 133L179 155Q133 169 89 155Z"/>
+    <path fill="#247a79" d="M21 63H246Q233 155 132 155Q34 155 21 63"/>
+    <path fill="#195758" d="M37 106Q145 166 232 76L244 75Q222 161 119 154Q66 149 37 106"/>
+    <path fill="none" stroke="#ffe6aa" stroke-width="4" d="M26 82C62 129 205 130 240 82M47 117C93 155 190 150 220 117"/>
+    <path fill="none" stroke="#ffd574" stroke-width="4" d="M35 98L50 115L56 108L74 128L84 118L105 135L117 122L134 137L152 122L164 135L185 117L194 128L211 108L217 115L232 98"/>
+    <ellipse cx="133" cy="63" rx="113" ry="48" fill="#185755"/>
+    <ellipse cx="133" cy="64" rx="108" ry="43" fill="#ffe4ab"/>
+    <ellipse cx="133" cy="67" rx="103" ry="37" fill="#842d15"/>
+    <ellipse cx="133" cy="65" rx="99" ry="36" fill="url(#mieso)"/>
+    <use href="#fasola" transform="translate(88 42) rotate(-19)"/>
+    <use href="#kukurydza" transform="translate(109 40) rotate(23)"/>
+    <use href="#papryka" transform="translate(139 37) rotate(25)"/>
+    <use href="#fasola" transform="translate(170 43) rotate(23)"/>
+    <use href="#kukurydza" transform="translate(196 49) rotate(-27)"/>
+    <use href="#kukurydza" transform="translate(55 59) rotate(27)"/>
+    <use href="#papryka" transform="translate(76 62) rotate(-18)"/>
+    <use href="#fasola" transform="translate(114 63) rotate(36)"/>
+    <use href="#kukurydza" transform="translate(141 54) rotate(64)"/>
+    <use href="#papryka" transform="translate(165 67) rotate(35)"/>
+    <use href="#fasola" transform="translate(204 67) rotate(-32)"/>
+    <use href="#fasola" transform="translate(77 82) rotate(14)"/>
+    <use href="#kukurydza" transform="translate(96 76) rotate(-37)"/>
+    <use href="#kukurydza" transform="translate(106 87) rotate(12)"/>
+    <use href="#papryka" transform="translate(125 87) rotate(-9)"/>
+    <use href="#fasola" transform="translate(154 87) rotate(-12)"/>
+    <use href="#kukurydza" transform="translate(182 81) rotate(-23)"/>
+    <path fill="#ac2116" d="M170 160C205 154 215 128 240 117C265 105 283 130 259 146Q230 168 170 160"/>
+    <path fill="#ee391b" d="M174 159C214 149 225 110 256 117Q268 125 249 138Q223 156 174 159"/>
+    <path fill="#ffab61" d="M217 140Q238 115 253 122L239 127Z"/>
+    <path fill="#425c25" d="M246 115L259 113Q271 92 294 97L292 103Q271 100 265 117L274 128L263 124L256 132L256 121L244 124L251 118Z"/>
+    <path fill="#8aa339" d="M249 115L260 114L271 102L261 119Z"/>
+  </g>
+</svg>
