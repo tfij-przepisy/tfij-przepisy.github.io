@@ -2,7 +2,7 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync, cpSync } f
 import { extname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { marked } from 'marked'
-import { parseRecipe } from './metadane.mjs'
+import { mealTypes, parseRecipe } from './metadane.mjs'
 
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;')
@@ -48,7 +48,9 @@ export function recipe(slug, source, images = new Set(), sources) {
   })
 
   const { region, rodzaj_posilku, czas_przygotowania, czas_oczekiwania, porcje } = metadata
-  const categoryLine = `<p class="categories">${escape(region)} · ${escape(rodzaj_posilku)}</p>`
+  const mealType = mealTypes[rodzaj_posilku]
+  const categoryLine = label => `<p class="categories">${escape(region)} · ${label}</p>`
+  const mealLink = `<a href="${mealType.url}">${escape(rodzaj_posilku)}</a>`
   const meta = [`<span>${icon('czas')}Przygotowanie ${escape(czas_przygotowania)}</span>`]
   if (czas_oczekiwania) meta.push(`<span>${icon('czas')}Oczekiwanie ${escape(czas_oczekiwania)}</span>`)
   meta.push(`<span>${icon('porcje')}${escape(porcje)}</span>`)
@@ -79,11 +81,12 @@ export function recipe(slug, source, images = new Set(), sources) {
     title: heading.text,
     url: recipeUrl(slug),
     drawing,
-    categoryLine,
+    mealType,
+    categoryLine: categoryLine(escape(rodzaj_posilku)),
     html: `<header class="recipe-header">
       <div>
         <h1>${escape(heading.text)}</h1>
-        ${categoryLine}
+        ${categoryLine(mealLink)}
         <div class="meta">${meta.join('')}
           <button type="button" class="print">${icon('drukuj')}Drukuj</button>
         </div>
@@ -95,7 +98,7 @@ export function recipe(slug, source, images = new Set(), sources) {
   }
 }
 
-function recipeIndex(recipes) {
+function recipeIndex(recipes, mealType) {
   const items = recipes.map(r => `<li>
     <a href="${r.url}">
       <span class="thumbnail" aria-hidden="true">${r.drawing}</span>
@@ -104,7 +107,8 @@ function recipeIndex(recipes) {
     </a>
   </li>`).join('\n')
   return `<main class="recipe-index">
-    <h1><img src="garnek.svg" alt="">Moje przepisy</h1>
+    ${mealType ? '<div class="back"><a href="./">← Wszystkie przepisy</a></div>' : ''}
+    <h1><img src="garnek.svg" alt="">${mealType ? escape(mealType.title) : 'Moje przepisy'}</h1>
     ${items ? `<ul>${items}</ul>` : '<p>Dodaj pierwszy plik przepisy/nazwa-dania/przepis.md.</p>'}
   </main>`
 }
@@ -132,20 +136,21 @@ function recipePage(recipes, current) {
   <template id="tip">${icon('pomysl')}</template>`
 }
 
-function page(recipes, current) {
+function page(recipes, { current, mealType } = {}) {
+  const title = current?.title ?? mealType?.title
   return `<!doctype html>
 <html lang="pl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>${current ? escape(current.title) + ' · ' : ''}Moje przepisy</title>
+  <title>${title ? escape(title) + ' · ' : ''}Moje przepisy</title>
   <link rel="icon" href="garnek.svg">
   <link rel="stylesheet" href="style.css">
   ${current ? '<script defer src="strona.js"></script>' : ''}
 </head>
 <body>
-  ${current ? recipePage(recipes, current) : recipeIndex(recipes)}
+  ${current ? recipePage(recipes, current) : recipeIndex(recipes, mealType)}
 </body>
 </html>`
 }
@@ -171,8 +176,11 @@ export function book(directory = 'przepisy') {
   recipes.sort((a, b) => a.title.localeCompare(b.title, 'pl'))
   const pages = new Map()
   pages.set('index.html', page(recipes))
-  for (const r of recipes) pages.set(decodeURIComponent(r.url), page(recipes, r))
-  return { pages, images }
+  for (const [mealType, group] of Map.groupBy(recipes, r => r.mealType)) {
+    pages.set(mealType.url, page(group, { mealType }))
+  }
+  for (const current of recipes) pages.set(decodeURIComponent(current.url), page(recipes, { current }))
+  return { pages, images, recipeCount: recipes.length }
 }
 
 export const assetsDir = resolve(import.meta.dirname, '../zasoby')
@@ -188,11 +196,11 @@ export function assets(destination) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { pages, images } = book()
+  const { pages, images, recipeCount } = book()
   rmSync('dist', { recursive: true, force: true })
   mkdirSync('dist')
   assets('dist')
   for (const [file, html] of pages) writeFileSync('dist/' + file, html)
   for (const [file, source] of images) cpSync(source, 'dist/' + file)
-  console.log(`Wygenerowano stronę w dist/ (liczba przepisów: ${pages.size - 1}).`)
+  console.log(`Wygenerowano stronę w dist/ (liczba przepisów: ${recipeCount}).`)
 }

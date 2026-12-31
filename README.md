@@ -12,6 +12,8 @@ przepisy/
 
 Na stronie głównej znajdziesz alfabetyczny spis przepisów z ilustracjami i kategoriami. Po otwarciu przepisu możesz wybrać inne danie z lewego menu lub użyć przycisku ☰ na telefonie. Kliknij „Moje przepisy”, żeby wrócić do spisu.
 
+Kliknij rodzaj posiłku pod tytułem przepisu, np. „Danie główne”, żeby zobaczyć wszystkie przepisy tego rodzaju. Link „Wszystkie przepisy” prowadzi z powrotem do pełnego spisu. Generator tworzy osobny spis dla każdego rodzaju posiłku, który ma przynajmniej jeden przepis.
+
 ## Jak działa strona na GitHub Pages
 
 GitHub Pages udostępnia wyłącznie statyczne pliki z `dist/`. Po wysłaniu zmian do `main` [GitHub Actions](.github/workflows/pages.yml) uruchamia testy i generator w Node.js. Generator zamienia pliki `przepis.md` na HTML, wstawia spis przepisów do każdej strony i kopiuje grafiki, style, fonty oraz skrypt do obsługi strony w przeglądarce.
@@ -38,7 +40,7 @@ Po zapisaniu zmian w Markdownie odśwież stronę w przeglądarce. Po zmianie ge
 
 1. Utwórz katalog, np. `przepisy/pierogi-ruskie/`. Skopiuj do niego [przepisy/szablon.md](przepisy/szablon.md) pod nazwą `przepis.md`.
 2. Uzupełnij nagłówek YAML na początku pliku, między dwiema liniami `---`. Zachowaj wcięcia z szablonu. Jeśli wartość zawiera dwukropek ze spacją lub znak `#`, ujmij ją w cudzysłów.
-   - Wybierz `region` i `rodzaj_posilku` ze [słowników kategorii](strona/generator/metadane.mjs). Gdy wprowadzasz nową kategorię, dodaj ją do odpowiedniej listy w tym pliku.
+   - Wybierz `region` i `rodzaj_posilku` ze [słowników kategorii](strona/generator/metadane.mjs). Nowy region dopisz do listy `region`. Nowy rodzaj posiłku dodaj do `mealTypes` razem z tytułem spisu i unikalną nazwą pliku HTML.
    - W polu `czas_przygotowania` podaj łączny czas pracy wraz z krótkimi przerwami. Czasy poszczególnych czynności wpisz w krokach.
    - Pole `czas_oczekiwania` zostaw tylko wtedy, gdy dany etap istotnie wydłuża czas do podania i pozwala na dłużej odejść od potrawy bez doglądania jej, np. podczas wyrastania ciasta. Etapy równoległe licz tylko raz. Jeśli nie ma takiej przerwy, usuń cały wiersz.
    - W polu `porcje` podaj wydajność, np. „dla 2 osób” albo „4 pizze o średnicy ok. 26 cm”.

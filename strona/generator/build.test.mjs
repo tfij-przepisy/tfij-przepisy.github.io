@@ -26,9 +26,9 @@ ilustracja:
 
 const testImages = new Set(['rysunek.svg'])
 
-function addRecipe(dir, slug, content) {
+function addRecipe(dir, slug, content, mealType = 'Danie główne') {
   mkdirSync(join(dir, slug))
-  writeFileSync(join(dir, slug, 'przepis.md'), header + content)
+  writeFileSync(join(dir, slug, 'przepis.md'), header.replace('Danie główne', mealType) + content)
   writeFileSync(join(dir, slug, 'rysunek.svg'), slug)
 }
 
@@ -38,7 +38,7 @@ test('szablon wyświetla oba czasy, porcje, kategorie, ilustrację i wskazówkę
   assert.match(html, /Przygotowanie ok\. 25 min/)
   assert.match(html, /Oczekiwanie ok\. 30 min \(studzenie sosu\)/)
   assert.match(html, /dla 2 osób/)
-  assert.match(html, /Kuchnia włoska · Dodatek/)
+  assert.match(html, /Kuchnia włoska · <a href="dodatki\.html">Dodatek<\/a>/)
   assert.match(html, /class="ingredients"[\s\S]*<ul>/)
   assert.match(html, /Przygotowanie[\s\S]*<ol>/)
   assert.match(html, /<li>Posiekaj [^<]+<blockquote>[\s\S]*<\/blockquote>\s*<\/li>\s*<li>Dodaj/)
@@ -50,7 +50,7 @@ test('kolejność pól YAML i końce wierszy nie wpływają na HTML', () => {
     .replace('porcje:', 'region: Kuchnia polska\nporcje:').replaceAll('\n', '\r\n')
   const { html } = recipe('test', source, testImages)
   assert.equal(recipe('test', reordered, testImages).html, html)
-  assert.match(html, /Kuchnia polska · Danie główne/)
+  assert.match(html, /Kuchnia polska · <a href="dania-glowne\.html">Danie główne<\/a>/)
   assert.doesNotMatch(html, /oczekiwan|region:|rodzaj_posilku/)
   assert.equal(html.match(/ikony\.svg#czas/g).length, 1)
 })
@@ -93,7 +93,7 @@ test('błędy metadanych wskazują przepis i wadliwe pole', () => {
 test('każdy przepis w zbiorze ma pełny nagłówek, lokalną grafikę i obie listy', () => {
   const { pages, images } = book()
   for (const [file, html] of pages) {
-    if (file === 'index.html') continue
+    if (!file.startsWith('przepis-')) continue
     const header = html.match(/<header class="recipe-header">([\s\S]*?)<\/header>/)[1]
     assert.match(header, /Przygotowanie \S/, file)
     const slug = file.slice('przepis-'.length, -'.html'.length)
@@ -101,7 +101,7 @@ test('każdy przepis w zbiorze ma pełny nagłówek, lokalną grafikę i obie li
     const { metadata } = parseRecipe(path, readFileSync(path, 'utf8'))
     assert.equal(/Oczekiwanie \S/.test(header), Boolean(metadata.czas_oczekiwania), file)
     assert.match(header, /#porcje"\/><\/svg>\S/, file)
-    assert.match(header, /class="categories">[^<]+ · [^<]+<\/p>/, file)
+    assert.ok(header.includes(`>${metadata.rodzaj_posilku}</a></p>`), file)
     const image = header.match(/<\/div>\s*<img src="([^"]+)" alt="[^"]+"[^>]*>\s*$/)
     assert.ok(image && images.has(decodeURIComponent(image[1])), file)
     assert.match(html, /class="ingredients"[\s\S]*<ul>/, file)
@@ -186,7 +186,7 @@ test('strona główna zawiera jeden alfabetyczny spis, a przepisy mają menu', t
   addRecipe(dir, 'łazanki z kapustą', '# Łazanki')
   writeFileSync(join(dir, 'a', 'notatki.md'), 'Pomiń')
   const { pages: files } = book(dir)
-  assert.equal(files.size, 3)
+  assert.equal(files.size, 4)
   const index = files.get('index.html')
   assert.match(index, /<title>Moje przepisy<\/title>/)
   assert.match(index, /<h1>.*Moje przepisy<\/h1>/)
@@ -198,11 +198,37 @@ test('strona główna zawiera jeden alfabetyczny spis, a przepisy mają menu', t
   ])
   checkLinks({ pages: files })
   for (const [file, html] of files) {
-    if (file === 'index.html') continue
+    if (!file.startsWith('przepis-')) continue
     assert.match(html, /<a class="brand" href="\.\/"/)
     assert.match(html, /<nav[^>]*>[\s\S]*Łazanki[\s\S]*Żurek[\s\S]*<\/nav>/)
     assert.equal(html.match(/aria-current="page"/g).length, 1)
   }
+})
+
+test('link w nagłówku prowadzi do alfabetycznego spisu tylko tego rodzaju posiłku', t => {
+  const dir = collection(t)
+  addRecipe(dir, 'a', '# Żurek')
+  addRecipe(dir, 'b', '# Brownie', 'Deser')
+  addRecipe(dir, 'c', '# Pierogi')
+  const { pages, recipeCount } = book(dir)
+  assert.equal(recipeCount, 3)
+  assert.equal(pages.size, 6)
+  for (const [slug, title, expected] of [
+    ['a', 'Dania główne', ['Pierogi', 'Żurek']],
+    ['b', 'Desery', ['Brownie']]
+  ]) {
+    const html = pages.get(`przepis-${slug}.html`)
+    const [, href] = html.match(/class="categories">[^<]+ · <a href="([^"]+)"/)
+    const index = pages.get(href)
+    assert.ok(index.includes(`<title>${title} · Moje przepisy</title>`))
+    assert.ok(index.includes(`${title}</h1>`))
+    assert.match(index, /class="recipe-index"/)
+    assert.match(index, /href="\.\/"/)
+    assert.deepEqual([...index.matchAll(/<h2>(.*?)<\/h2>/g)].map(m => m[1]), expected)
+    assert.doesNotMatch(index, /class="categories">[^<]*<a|strona\.js/)
+  }
+  assert.doesNotMatch(pages.get('index.html'), /class="categories">[^<]*<a/)
+  checkLinks({ pages })
 })
 
 test('ilustracja wymaga nazwy pliku i opisu tekstowego', () => {

@@ -1,5 +1,13 @@
 import { isMap, isScalar, parseDocument } from 'yaml'
 
+export const mealTypes = {
+  'Baza do dania': { title: 'Bazy do dań', url: 'bazy-do-dan.html' },
+  'Danie główne': { title: 'Dania główne', url: 'dania-glowne.html' },
+  'Deser': { title: 'Desery', url: 'desery.html' },
+  'Dodatek': { title: 'Dodatki', url: 'dodatki.html' },
+  'Napój': { title: 'Napoje', url: 'napoje.html' }
+}
+
 const fields = {
   region: [
     'Kuchnia amerykańska',
@@ -10,7 +18,7 @@ const fields = {
     'Kuchnia włoska',
     'Tex-Mex'
   ],
-  rodzaj_posilku: ['Baza do dania', 'Danie główne', 'Deser', 'Dodatek', 'Napój'],
+  rodzaj_posilku: Object.keys(mealTypes),
   czas_przygotowania: null,
   czas_oczekiwania: null,
   porcje: null,
