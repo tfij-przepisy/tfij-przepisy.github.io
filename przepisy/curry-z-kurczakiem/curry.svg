@@ -1,0 +1,67 @@
+<svg viewBox="0 0 310 184" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="papier">
+      <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" seed="12" result="szum"/>
+      <feDisplacementMap in="SourceGraphic" in2="szum" scale="3" xChannelSelector="R" yChannelSelector="G" result="tusz"/>
+      <feColorMatrix in="szum" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".54"/></feComponentTransfer>
+      <feComposite in2="tusz" operator="in"/>
+      <feBlend in2="tusz" mode="soft-light"/>
+    </filter>
+    <pattern id="kreski" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <path stroke="#103d42" stroke-width="2" d="M1 0v5"/>
+    </pattern>
+    <g id="kurczak">
+      <path fill="#ad4920" d="M-18 1l4-10 21-4 9 5 2 12-10 9-22-3Z"/>
+      <path fill="#ffb860" d="M-18 1l5-12 21-3 8 6-7 11-2 7-20-2Z"/>
+      <path fill="#ffe1a3" d="M-17 0l6-11 19-2 6 5-9 5-11-2Z"/>
+      <path fill="#cb6726" d="M-9-8l7-1-3 3Zm12 2 4-6 4 3ZM-14 3l8-2 5 5Z"/>
+    </g>
+    <g id="fasolka" fill="none">
+      <path stroke="#355f2b" stroke-width="9" d="M-22 0Q0 5 22-3"/>
+      <path stroke="#99b937" stroke-width="4" d="M-22-2Q0 3 22-5"/>
+    </g>
+    <g id="kapusta">
+      <path fill="#73952f" d="M-17 9l-3-18 7 3 2-9 9 4 4-7 8 5-1 6 11-3-3 15-12 9Z"/>
+      <path fill="#d2db63" d="M-16 7l-4-16 10 12-1-18L0 2l2-20 4 17 14-9-12 20Z"/>
+      <path fill="#fff1b1" d="M-15 9l3-6 10 4-1-9 9 10 8-2-9 9Z"/>
+    </g>
+    <g id="papryka">
+      <path fill="#b62918" d="M-18 7Q-16-15 12-11l7 14Q-2 1-12 13Z"/>
+      <path fill="#f3411b" d="M-18 7Q-16-15 12-11l4 9Q-3-4-14 10Z"/>
+      <path fill="#ffa560" d="M-14 2Q-8-12 7-9L-4-5Z"/>
+    </g>
+    <g id="marchew">
+      <path fill="#d4530e" d="M-25-4Q-7-11 24-5L23 5Q-4 10-25 5Z"/>
+      <path fill="#ff8522" d="M-25-4Q-7-11 24-5L20 2Q-5 7-25 2Z"/>
+    </g>
+  </defs>
+  <g filter="url(#papier)">
+    <path fill="#d3ae70" opacity=".45" d="M15 157Q121 137 266 155l-45 5 23 4Q146 177 40 165l25-5Z"/>
+    <path fill="#173f46" d="M83 135h110l-6 22q-49 14-98 0Z"/>
+    <path fill="#22716d" d="M25 73h226Q239 157 138 157T25 73"/>
+    <path fill="url(#kreski)" d="M55 130Q180 152 249 79Q233 155 139 157Q88 157 55 130"/>
+    <path fill="none" stroke="#f8dfa1" stroke-width="4" d="M37 99Q132 172 240 99"/>
+    <ellipse cx="138" cy="73" rx="114" ry="48" fill="#ffedbc"/>
+    <ellipse cx="138" cy="74" rx="107" ry="42" fill="#cb5221"/>
+    <ellipse cx="138" cy="78" rx="104" ry="37" fill="#f58b36"/>
+    <path fill="#ffc563" d="M44 76Q105 41 210 60L161 71Q270 74 192 99L199 90Q115 119 58 89L96 91Z"/>
+    <use href="#marchew" transform="translate(95 49) rotate(-23)"/>
+    <use href="#kapusta" transform="translate(136 43) rotate(12)"/>
+    <use href="#kurczak" transform="translate(170 50) rotate(21)"/>
+    <use href="#papryka" transform="translate(201 57) rotate(38)"/>
+    <use href="#kapusta" transform="translate(65 68) rotate(-42)"/>
+    <use href="#kurczak" transform="translate(100 61) rotate(-18)"/>
+    <use href="#fasolka" transform="translate(138 59) rotate(-21)"/>
+    <use href="#papryka" transform="translate(128 79) rotate(-8)"/>
+    <use href="#marchew" transform="translate(174 72) rotate(21)"/>
+    <use href="#kapusta" transform="translate(209 79) rotate(34)"/>
+    <use href="#fasolka" transform="translate(79 89) rotate(22)"/>
+    <use href="#kurczak" transform="translate(164 90) rotate(-7)"/>
+    <use href="#fasolka" transform="translate(206 93) rotate(-15)"/>
+    <use href="#marchew" transform="translate(122 100) rotate(-5)"/>
+    <path fill="#713a1e" d="M176 76L288 7l5 8-115 64ZM187 82l111-52 3 8-113 47Z"/>
+    <path fill="#d68c4b" d="M176 76L288 7l2 3ZM187 82l111-52 1 4Z"/>
+    <path stroke="#ffc868" stroke-width="3" d="M273 16l5 8m-11-4 5 7m10 11 4 8m-10-5 4 7"/>
+  </g>
+</svg>
