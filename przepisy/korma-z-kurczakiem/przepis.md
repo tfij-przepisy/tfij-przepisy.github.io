@@ -1,7 +1,7 @@
 # Korma z kurczakiem
 
-Czas przygotowania: ok. 35 min (w tym obsmażanie mięsa i smażenie przypraw)  
-Czas oczekiwania: 1–2 h (marynowanie) i 20 min (duszenie sosu i kurczaka)  
+Czas przygotowania: ok. 55 min  
+Czas oczekiwania: 1–2 h (marynowanie)  
 Porcje: dla 4 osób  
 Region: Kuchnia indyjska  
 Rodzaj posiłku: Danie główne

@@ -1,7 +1,7 @@
 # Brownie
 
 Czas przygotowania: 20 min  
-Czas oczekiwania: 23–28 min (pieczenie) i 45–60 min (studzenie)  
+Czas oczekiwania: ok. 25 min (pieczenie) i 45–60 min (studzenie)  
 Porcje: 16 kawałków (forma ok. 20 × 20 cm)  
 Region: Kuchnia amerykańska  
 Rodzaj posiłku: Deser
@@ -29,7 +29,7 @@ Rodzaj posiłku: Deser
    > Wybierz drobny biały cukier zamiast trzcinowego lub cukru pudru. Podczas ubijania drobne kryształki łatwo się rozpuszczają. Dzięki temu na brownie tworzy się cienka, chrupiąca i błyszcząca skórka z delikatnymi pęknięciami.
 4. **Dodaj czekoladę i wanilię.** Upewnij się, że czekolada z masłem jest już tylko ciepła. Powoli wlewaj ją do ubitych jajek, delikatnie mieszając szpatułką. Wmieszaj 1 łyżeczkę ekstraktu waniliowego.
 5. **Dodaj suche składniki.** Przesiej do miski z masą 85 g mąki pszennej i 30 g kakao. Dodaj ½ łyżeczki soli. Delikatnie mieszaj szpatułką **tylko do połączenia składników**. Jeśli chcesz mieć w środku kawałki czekolady, na koniec wmieszaj 80–100 g posiekanej czekolady.
-6. **Upiecz brownie.** Przelej ciasto do formy, wyrównaj wierzch i piecz w 175°C przez **23–28 minut**. Wyjmij brownie, gdy brzegi się zetną, a środek będzie jeszcze lekko miękki.
+6. **Upiecz brownie.** Przelej ciasto do formy, wyrównaj wierzch i piecz w 175°C przez **ok. 25 minut**. Wyjmij brownie, gdy brzegi się zetną, a środek będzie jeszcze lekko miękki.
    > **Wskazówka**  
    > Sprawdź środek patyczkiem już po 23 minutach. Powinny na nim zostać wilgotne okruszki lub ślady roztopionej czekolady. Nie czekaj, aż patyczek będzie suchy. Nawet kilka dodatkowych minut w piekarniku może przesuszyć brownie.
 7. **Ostudź i pokrój.** Zostaw brownie w formie na **45–60 minut** lub dłużej, żeby środek się ustabilizował. Pokrój ciasto na 4 równe paski, a każdy z nich na 4 kwadraty. Otrzymasz 16 kawałków o boku ok. 5 cm.

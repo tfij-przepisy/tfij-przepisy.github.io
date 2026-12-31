@@ -1,7 +1,7 @@
 # Naan
 
-Czas przygotowania: 40 min  
-Czas oczekiwania: 1–2 h (wyrastanie) i ok. 10 min na placek (1 h na jednej patelni)  
+Czas przygotowania: ok. 1 h 45 min  
+Czas oczekiwania: 1–2 h (wyrastanie)  
 Porcje: 6 chlebków o średnicy ok. 25 cm dla 4 osób  
 Region: Kuchnia indyjska  
 Rodzaj posiłku: Dodatek

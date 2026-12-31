@@ -19,13 +19,25 @@ function addRecipe(dir, slug, content) {
 test('szablon wyświetla oba czasy, porcje, kategorie, ilustrację i wskazówkę w kroku', () => {
   const { html } = recipe('test', readFileSync('przepisy/szablon.md', 'utf8'), new Set(['ilustracja.svg']))
   assert.match(html, /<img src="przepisy\/test\/ilustracja.svg"/)
-  assert.match(html, /Przygotowanie 10 min/)
-  assert.match(html, /Oczekiwanie 15 min \(gotowanie sosu\)/)
+  assert.match(html, /Przygotowanie ok\. 25 min/)
+  assert.match(html, /Oczekiwanie ok\. 30 min \(studzenie sosu\)/)
   assert.match(html, /dla 2 osób/)
   assert.match(html, /Kuchnia włoska · Dodatek/)
   assert.match(html, /class="ingredients"[\s\S]*<ul>/)
   assert.match(html, /Przygotowanie[\s\S]*<ol>/)
   assert.match(html, /<li>Posiekaj [^<]+<blockquote>[\s\S]*<\/blockquote>\s*<\/li>\s*<li>Dodaj/)
+})
+
+test('brak oczekiwania i starszy zapis 0 min pomijają całe pole wraz z ikoną', () => {
+  const source = readFileSync('przepisy/szablon.md', 'utf8')
+  const withoutWait = source.replace(/^Czas oczekiwania:.*\n/m, '')
+  const legacy = source.replace(/^Czas oczekiwania:.*$/m, 'Czas oczekiwania: 0 min  ')
+  const { html } = recipe('test', withoutWait)
+  assert.equal(recipe('test', legacy).html, html)
+  assert.doesNotMatch(html, /oczekiwan/i)
+  assert.equal(html.match(/ikony\.svg#czas/g).length, 1)
+  assert.match(html, /Przygotowanie ok\. 25 min/)
+  assert.match(html, /dla 2 osób/)
 })
 
 test('każdy przepis w zbiorze ma pełny nagłówek, lokalną grafikę i obie listy', () => {
@@ -34,7 +46,10 @@ test('każdy przepis w zbiorze ma pełny nagłówek, lokalną grafikę i obie li
     if (file === 'index.html') continue
     const header = html.match(/<header class="recipe-header">([\s\S]*?)<\/header>/)[1]
     assert.match(header, /Przygotowanie \S/, file)
-    assert.match(header, /Oczekiwanie \S/, file)
+    const slug = file.slice('przepis-'.length, -'.html'.length)
+    const source = readFileSync(join('przepisy', slug, 'przepis.md'), 'utf8')
+    assert.doesNotMatch(source, /^Czas oczekiwania:\s*0\s*min\b/im, file)
+    assert.equal(/Oczekiwanie \S/.test(header), /^Czas oczekiwania:/m.test(source), file)
     assert.match(header, /#porcje"\/><\/svg>\S/, file)
     assert.match(header, /class="categories">[^<]+ · [^<]+<\/p>/, file)
     const image = header.match(/<\/div>\s*<img src="([^"]+)" alt="[^"]+"[^>]*>\s*$/)

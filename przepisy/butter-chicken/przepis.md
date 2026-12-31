@@ -1,7 +1,7 @@
 # Butter chicken
 
-Czas przygotowania: ok. 30 min  
-Czas oczekiwania: 4–12 h (marynowanie) i 15–20 min (pieczenie równolegle z przygotowaniem sosu)  
+Czas przygotowania: ok. 45 min (bez chlebków naan)  
+Czas oczekiwania: 4–12 h (marynowanie)  
 Porcje: dla 4 osób  
 Region: Kuchnia indyjska  
 Rodzaj posiłku: Danie główne
@@ -55,7 +55,7 @@ Kurczak w sosie śmietanowo-pomidorowym (murgh makhani).
 ## Przygotowanie
 
 1. **Wymieszaj marynatę.** Połącz 1 kubeczek pełnotłustego jogurtu naturalnego z 2 łyżkami oleju roślinnego, 1 łyżką mielonych migdałów i ½ łyżki pasty czosnkowo-imbirowej. Dodaj ½ łyżeczki słodkiej papryki, ¼ łyżeczki ostrej papryki, ¼ łyżeczki cynamonu, 1 łyżeczkę garam masali, ½ łyżeczki kminu rzymskiego, ½ łyżeczki chili i ½ łyżeczki soli. Dokładnie wymieszaj.
-2. **Zamarynuj udka.** Obtocz 450 g mięsa z udek kurczaka bez kości w marynacie i wstaw do lodówki na **4–12 godzin**. Jeśli podajesz kurczaka z pieczywem, podczas marynowania przygotuj 6 chlebków [naan](../naan/przepis.md). Na wyrastanie i pieczenie na jednej patelni zarezerwuj łącznie 2–3 godziny oprócz wyrabiania i wałkowania.
+2. **Zamarynuj udka.** Obtocz 450 g mięsa z udek kurczaka bez kości w marynacie i wstaw do lodówki na **4–12 godzin**. Jeśli podajesz kurczaka z pieczywem, podczas marynowania przygotuj 6 chlebków [naan](../naan/przepis.md). Na przygotowanie ciasta, wyrastanie i pieczenie na jednej patelni zarezerwuj łącznie 3–4 godziny.
 3. **Upiecz kurczaka.** Rozgrzej piekarnik do **230°C**. Rozłóż mięso w naczyniu żaroodpornym i piecz przez 15–20 minut, obracając w połowie pieczenia. W tym czasie przygotuj sos.
    > **Wskazówka**  
    > Kurczak często puszcza sporo wody i lepiej się rumieni, gdy soki mogą swobodnie ściekać. Udka możesz rozłożyć płasko na grillu elektrycznym z płytą nachyloną w stronę tacki ociekowej. Jeśli wolisz upiec szaszłyki w piekarniku, pokrój udka na kawałki i nadziej je na metalowe szpikulce. Oprzyj końce szpikulców na brzegach naczynia, tak by mięso wisiało nad dnem.

@@ -1,7 +1,7 @@
 # Kurczak tikka masala
 
-Czas przygotowania: ok. 30 min  
-Czas oczekiwania: 1–2 h (marynowanie), 15–20 min (pieczenie w trakcie robienia sosu) i 5–10 min (duszenie w sosie)  
+Czas przygotowania: 50–60 min  
+Czas oczekiwania: 1–2 h (marynowanie)  
 Porcje: dla 4 osób  
 Region: Kuchnia indyjska  
 Rodzaj posiłku: Danie główne

@@ -1,7 +1,7 @@
 # Fajitas z kurczakiem
 
-Czas przygotowania: 45–55 min (z dodatkami)  
-Czas oczekiwania: 1–3 h (marynowanie)  
+Czas przygotowania: ok. 1 h (z dodatkami)  
+Czas oczekiwania: od 30 min do 2 h 30 min (marynowanie przed przygotowaniem dodatków)  
 Porcje: dla 4 osób (po 2 tortille)  
 Region: Tex-Mex  
 Rodzaj posiłku: Danie główne
@@ -50,7 +50,7 @@ Rodzaj posiłku: Danie główne
 1. **Przygotuj marynatę.** W dużej misce wymieszaj 3 łyżki oliwy, sok z 1 limonki i 3 ząbki czosnku przeciśnięte przez praskę. Dodaj 2 łyżeczki kuminu, 2 łyżeczki wędzonej papryki, 1 łyżeczkę słodkiej papryki, 1 łyżeczkę oregano i 1 łyżeczkę mielonej kolendry. Wsyp ½ łyżeczki chili, 1 łyżeczkę soli i ½ łyżeczki pieprzu. Wymieszaj.
    > **Wskazówka**  
    > Jeśli lubisz dymny smak, dodaj do marynaty 1 posiekaną papryczkę chipotle i 1 łyżeczkę sosu adobo.
-2. **Zamarynuj kurczaka.** Przekrój 700 g piersi z kurczaka wzdłuż na cieńsze filety. Dokładnie obtocz je w marynacie i wstaw do lodówki na 1–3 godziny.
+2. **Zamarynuj kurczaka.** Przekrój 700 g piersi z kurczaka wzdłuż na cieńsze filety. Dokładnie obtocz je w marynacie i wstaw do lodówki na 1–3 godziny. Ostatnie 30 minut marynowania przeznacz na przygotowanie dodatków i pokrojenie warzyw.
 3. **Przygotuj dodatki.** Na 30 minut przed końcem marynowania przygotuj [salsę pico de gallo](../salsa-pico-de-gallo/przepis.md) dla 4 osób. W czasie gdy smaki salsy się łączą, zrób [guacamole](../guacamole/przepis.md) dla 4 osób.
 4. **Pokrój warzywa.** Pokrój w paski 1 czerwoną, 1 żółtą i 1 zieloną paprykę, a 2 czerwone cebule w grube piórka.
 5. **Usmaż kurczaka.** Na ciężkiej, najlepiej żeliwnej patelni mocno rozgrzej 1 łyżkę oleju. Smaż filety przez ok. 4–6 minut z każdej strony, aż się zrumienią i osiągną 74°C w środku. Zdejmij je z patelni i daj im odpocząć przez 5 minut. W tym czasie zacznij smażyć warzywa.

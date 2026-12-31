@@ -49,6 +49,7 @@ export function recipe(slug, source, images = new Set(), sources) {
     if (lines.some(match => !match)) break
     for (const [, label, value] of lines) {
       const field = label.toLowerCase()
+      if (field === 'czas oczekiwania' && /^0\s*min$/i.test(value)) continue
       if (field === 'region' || field === 'rodzaj posiłku') {
         categories.push(escape(value))
       } else if (field === 'porcje') {

@@ -1,7 +1,6 @@
 # Curry z kurczakiem i warzywami
 
-Czas przygotowania: ok. 25 min  
-Czas oczekiwania: ok. 15 min (ryż) i 12 min (warzywa, równolegle)  
+Czas przygotowania: ok. 40 min  
 Porcje: dla 4 osób  
 Region: Kuchnia tajska  
 Rodzaj posiłku: Danie główne

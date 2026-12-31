@@ -1,7 +1,6 @@
 # Guacamole
 
 Czas przygotowania: 10 min  
-Czas oczekiwania: 0 min  
 Porcje: dla 4 osób  
 Region: Kuchnia meksykańska  
 Rodzaj posiłku: Dodatek

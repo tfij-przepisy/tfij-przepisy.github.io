@@ -38,7 +38,7 @@ Po zapisaniu zmian w Markdownie odśwież stronę w przeglądarce. Po zmianie ge
 
 1. Utwórz katalog, np. `przepisy/pierogi-ruskie/`. Skopiuj do niego [przepisy/szablon.md](przepisy/szablon.md) pod nazwą `przepis.md`.
 2. Wpisz tytuł po `#` w pierwszym wierszu. Ten tytuł pojawi się w spisie i w menu. Nazwa katalogu decyduje o adresie przepisu.
-3. Uzupełnij pięć pól pod tytułem. Oddziel czas aktywnej pracy od czasu oczekiwania (np. wyrastania lub gotowania). Gdy nie trzeba czekać, wpisz `0 min`. Podaj wydajność, np. „dla 2 osób” albo „4 pizze o średnicy ok. 26 cm”. W polu `Region` wpisz kuchnię, a w polu `Rodzaj posiłku` kategorię taką jak „Deser” lub „Danie główne”.
+3. Uzupełnij pola pod tytułem. Podaj łączny czas przygotowania wraz z krótkimi przerwami. Czasy poszczególnych czynności wpisz w krokach. Wiersz `Czas oczekiwania` zostaw tylko wtedy, gdy dany etap istotnie wydłuża czas do podania i pozwala na dłużej odejść od potrawy bez doglądania jej, np. podczas wyrastania ciasta. Etapy równoległe licz tylko raz. Podaj wydajność, np. „dla 2 osób” albo „4 pizze o średnicy ok. 26 cm”. W polu `Region` wpisz kuchnię, a w polu `Rodzaj posiłku` kategorię taką jak „Deser” lub „Danie główne”.
 4. Zostaw pusty wiersz, wstaw ilustrację i uzupełnij obie listy zgodnie z [zasadami pisania przepisów](AGENTS.md). W krokach powtórz ilości z listy składników. Przy podziale składnika podaj, ile zużywasz za każdym razem.
 5. Wskazówki są opcjonalne. Cytat z poradą do konkretnego kroku wstaw bezpośrednio pod nim, z wcięciem do poziomu tekstu kroku. Przykład znajdziesz w szablonie.
 6. Odśwież podgląd. Menu aktualizuje się automatycznie.
@@ -66,7 +66,7 @@ W [fajitas](przepisy/fajitas/przepis.md) każdy dodatek ma własny przepis. W sk
 
 ### Ilustracje i zdjęcia
 
-Zapisz obraz obok `przepis.md` i odwołaj się do niego po nazwie, np. `![Pomidory z bazylią](pomidory.svg)`. Umieść go w osobnym akapicie tuż po pięciu polach nagłówka, żeby pojawił się obok tytułu. Dodatkowe obrazy w dalszej części przepisu pozostaną w miejscu wstawienia.
+Zapisz obraz obok `przepis.md` i odwołaj się do niego po nazwie, np. `![Pomidory z bazylią](pomidory.svg)`. Umieść go w osobnym akapicie tuż po polach nagłówka, żeby pojawił się obok tytułu. Dodatkowe obrazy w dalszej części przepisu pozostaną w miejscu wstawienia.
 
 Generator kopiuje z katalogu dania wszystkie obrazy SVG, JPG, JPEG, PNG, WebP, AVIF i GIF. Różne przepisy mogą mieć pliki o tej samej nazwie.
 

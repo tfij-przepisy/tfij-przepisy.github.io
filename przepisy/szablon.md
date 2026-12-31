@@ -1,7 +1,7 @@
 # Nazwa dania
 
-Czas przygotowania: 10 min  
-Czas oczekiwania: 15 min (gotowanie sosu)  
+Czas przygotowania: ok. 25 min  
+Czas oczekiwania: ok. 30 min (studzenie sosu)  
 Porcje: dla 2 osób  
 Region: Kuchnia włoska  
 Rodzaj posiłku: Dodatek
@@ -19,4 +19,5 @@ Rodzaj posiłku: Dodatek
 1. Posiekaj 2 ząbki czosnku i podsmaż je na 1 łyżce oliwy.
    > **Wskazówka**  
    > Smaż na małym ogniu, żeby czosnek się nie przypalił.
-2. Dodaj 400 g pomidorów z puszki. Rozgnieć je widelcem i gotuj sos przez 15 minut.
+2. Dodaj 400 g pomidorów z puszki. Rozgnieć je widelcem i gotuj sos przez 15 minut, co jakiś czas mieszając.
+3. Przelej sos do szerokiej miski i odstaw na ok. 30 minut do ostygnięcia. Podawaj w temperaturze pokojowej.

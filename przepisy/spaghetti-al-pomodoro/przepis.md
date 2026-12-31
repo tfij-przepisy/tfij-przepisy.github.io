@@ -1,7 +1,6 @@
 # Spaghetti al pomodoro
 
-Czas przygotowania: 10 min  
-Czas oczekiwania: 15 min (gotowanie sosu)  
+Czas przygotowania: ok. 25 min  
 Porcje: dla 2 osób  
 Region: Kuchnia włoska  
 Rodzaj posiłku: Danie główne

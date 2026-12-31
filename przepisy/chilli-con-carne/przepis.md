@@ -1,7 +1,6 @@
 # Chilli con carne
 
-Czas przygotowania: 25 min  
-Czas oczekiwania: 35–36 min (15 min gotowania sosu, 15 min z papryką, 3 min z kukurydzą i 2–3 min z fasolą)  
+Czas przygotowania: ok. 1 h  
 Porcje: dla 4 osób  
 Region: Tex-Mex  
 Rodzaj posiłku: Danie główne
