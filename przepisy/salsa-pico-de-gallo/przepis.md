@@ -1,12 +1,15 @@
+---
+region: Kuchnia meksykańska
+rodzaj_posilku: Dodatek
+czas_przygotowania: 10 min
+czas_oczekiwania: 15 min (odstawienie salsy)
+porcje: dla 4 osób
+ilustracja:
+  plik: salsa.svg
+  opis: Miska salsy z pomidorów, czerwonej cebuli i kolendry, obok papryczka jalapeño
+---
+
 # Salsa pico de gallo
-
-Czas przygotowania: 10 min  
-Czas oczekiwania: 15 min (odstawienie salsy)  
-Porcje: dla 4 osób  
-Region: Kuchnia meksykańska  
-Rodzaj posiłku: Dodatek
-
-![Miska salsy z pomidorów, czerwonej cebuli i kolendry, obok papryczka jalapeño](salsa.svg)
 
 <!-- Wersja robocza -->
 

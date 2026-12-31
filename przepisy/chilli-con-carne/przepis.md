@@ -1,11 +1,14 @@
+---
+region: Tex-Mex
+rodzaj_posilku: Danie główne
+czas_przygotowania: ok. 1 h
+porcje: dla 4 osób
+ilustracja:
+  plik: chilli.svg
+  opis: Miska chilli con carne z czerwoną fasolą i kukurydzą, obok świeża papryczka chilli
+---
+
 # Chilli con carne
-
-Czas przygotowania: ok. 1 h  
-Porcje: dla 4 osób  
-Region: Tex-Mex  
-Rodzaj posiłku: Danie główne
-
-![Miska chilli con carne z czerwoną fasolą i kukurydzą, obok świeża papryczka chilli](chilli.svg)
 
 ## Składniki
 

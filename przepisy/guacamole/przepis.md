@@ -1,11 +1,14 @@
+---
+region: Kuchnia meksykańska
+rodzaj_posilku: Dodatek
+czas_przygotowania: 10 min
+porcje: dla 4 osób
+ilustracja:
+  plik: guacamole.svg
+  opis: Miska guacamole z kolendrą i połówka awokado
+---
+
 # Guacamole
-
-Czas przygotowania: 10 min  
-Porcje: dla 4 osób  
-Region: Kuchnia meksykańska  
-Rodzaj posiłku: Dodatek
-
-![Miska guacamole z kolendrą i połówka awokado](guacamole.svg)
 
 <!-- Wersja robocza -->
 

@@ -1,12 +1,15 @@
+---
+region: Kuchnia amerykańska
+rodzaj_posilku: Deser
+czas_przygotowania: 20 min
+czas_oczekiwania: ok. 25 min (pieczenie) i 45–60 min (studzenie)
+porcje: 16 kawałków (forma ok. 20 × 20 cm)
+ilustracja:
+  plik: brownie.svg
+  opis: Kawałki brownie z błyszczącą, popękaną skórką i wilgotnym środkiem
+---
+
 # Brownie
-
-Czas przygotowania: 20 min  
-Czas oczekiwania: ok. 25 min (pieczenie) i 45–60 min (studzenie)  
-Porcje: 16 kawałków (forma ok. 20 × 20 cm)  
-Region: Kuchnia amerykańska  
-Rodzaj posiłku: Deser
-
-![Kawałki brownie z błyszczącą, popękaną skórką i wilgotnym środkiem](brownie.svg)
 
 ## Składniki
 

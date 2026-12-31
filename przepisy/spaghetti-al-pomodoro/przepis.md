@@ -1,11 +1,14 @@
+---
+region: Kuchnia włoska
+rodzaj_posilku: Danie główne
+czas_przygotowania: ok. 25 min
+porcje: dla 2 osób
+ilustracja:
+  plik: pomidory.svg
+  opis: Pomidory z bazylią
+---
+
 # Spaghetti al pomodoro
-
-Czas przygotowania: ok. 25 min  
-Porcje: dla 2 osób  
-Region: Kuchnia włoska  
-Rodzaj posiłku: Danie główne
-
-![Pomidory z bazylią](pomidory.svg)
 
 ## Składniki
 

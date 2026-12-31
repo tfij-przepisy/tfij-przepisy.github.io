@@ -1,11 +1,14 @@
+---
+region: Kuchnia polska
+rodzaj_posilku: Deser
+czas_przygotowania: ok. 45 min
+porcje: ok. 16 gofrów
+ilustracja:
+  plik: gofry.svg
+  opis: Dwa złociste gofry
+---
+
 # Gofry
-
-Czas przygotowania: ok. 45 min  
-Porcje: ok. 16 gofrów  
-Region: Kuchnia polska  
-Rodzaj posiłku: Deser
-
-![Dwa złociste gofry](gofry.svg)
 
 ## Składniki
 

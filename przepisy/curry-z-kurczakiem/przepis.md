@@ -1,11 +1,14 @@
+---
+region: Kuchnia tajska
+rodzaj_posilku: Danie główne
+czas_przygotowania: ok. 40 min
+porcje: dla 4 osób
+ilustracja:
+  plik: curry.svg
+  opis: Miska kokosowego curry z kurczakiem, fasolką, marchewką, papryką i kapustą pekińską, a obok pałeczki
+---
+
 # Curry z kurczakiem i warzywami
-
-Czas przygotowania: ok. 40 min  
-Porcje: dla 4 osób  
-Region: Kuchnia tajska  
-Rodzaj posiłku: Danie główne
-
-![Miska kokosowego curry z kurczakiem, fasolką, marchewką, papryką i kapustą pekińską, a obok pałeczki](curry.svg)
 
 ## Składniki
 

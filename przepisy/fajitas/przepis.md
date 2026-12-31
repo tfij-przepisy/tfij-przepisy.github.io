@@ -1,12 +1,15 @@
+---
+region: Tex-Mex
+rodzaj_posilku: Danie główne
+czas_przygotowania: ok. 1 h (z dodatkami)
+czas_oczekiwania: od 30 min do 2 h 30 min (marynowanie przed przygotowaniem dodatków)
+porcje: dla 4 osób (po 2 tortille)
+ilustracja:
+  plik: fajitas.svg
+  opis: Żeliwna patelnia z kurczakiem, kolorową papryką i czerwoną cebulą, obok ćwiartka limonki
+---
+
 # Fajitas z kurczakiem
-
-Czas przygotowania: ok. 1 h (z dodatkami)  
-Czas oczekiwania: od 30 min do 2 h 30 min (marynowanie przed przygotowaniem dodatków)  
-Porcje: dla 4 osób (po 2 tortille)  
-Region: Tex-Mex  
-Rodzaj posiłku: Danie główne
-
-![Żeliwna patelnia z kurczakiem, kolorową papryką i czerwoną cebulą, obok ćwiartka limonki](fajitas.svg)
 
 <!-- Wersja robocza -->
 

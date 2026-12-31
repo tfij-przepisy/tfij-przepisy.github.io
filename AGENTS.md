@@ -4,13 +4,15 @@ Zasady obowiązują przy dodawaniu i poprawianiu każdego przepisu, także samod
 
 ## Nagłówek
 
-Po tytule podaj pola w kolejności z szablonu, każde w osobnym wierszu. Tylko `Czas oczekiwania` jest opcjonalny. Zachowaj pusty wiersz przed ilustracją.
+Zacznij plik od nagłówka YAML między dwiema liniami `---`. Zachowaj nazwy pól i wcięcia z szablonu. Wartości tekstowe muszą być niepuste. Tylko `czas_oczekiwania` jest opcjonalny. Dla obu kategorii użyj dokładnych nazw ze [słowników](strona/generator/metadane.mjs). Nową kategorię dodaj najpierw do odpowiedniego słownika.
 
-- **Czas przygotowania** podaj łącznie, np. `ok. 1 h`. Wlicz pracę, pilnowanie potrawy i krótkie przerwy między czynnościami. Czasy poszczególnych czynności podawaj wyłącznie w krokach. W nagłówku pomiń rozbicie na etapy i dopiski typu „w tym 35 min gotowania”.
-- **Czas oczekiwania** podaj tylko wtedy, gdy przerwa spełnia oba warunki. Po pierwsze, blokuje dalsze przygotowanie lub podanie dania i istotnie wydłuża cały proces. Po drugie, przez tę przerwę można zająć się czymś innym bez wracania do potrawy. Jeśli nie ma takiej przerwy, pomiń cały wiersz. Nie wpisuj `0 min`.
-- **Porcje** określ konkretnie, np. „dla 2 osób” lub „4 pizze o średnicy ok. 26 cm”. Dopasuj wydajność do ilości składników i sposobu podziału w krokach.
-- **Region** określa kuchnię, np. „Kuchnia włoska”, „Kuchnia meksykańska” lub „Tex-Mex”.
-- **Rodzaj posiłku** to osobna kategoria, np. „Danie główne”, „Dodatek”, „Deser” lub „Napój”. Używaj spójnych nazw w całym zbiorze.
+Pod nagłówkiem YAML, po pustym wierszu, wpisz `# Nazwa dania`. Wstęp i komentarze możesz umieścić zaraz po tytule.
+
+- `czas_przygotowania` podaj łącznie, np. `ok. 1 h`. Wlicz pracę, pilnowanie potrawy i krótkie przerwy między czynnościami. Czasy poszczególnych czynności podawaj wyłącznie w krokach. W nagłówku pomiń rozbicie na etapy i dopiski typu „w tym 35 min gotowania”.
+- `czas_oczekiwania` podaj tylko wtedy, gdy przerwa spełnia oba warunki. Po pierwsze, blokuje dalsze przygotowanie lub podanie dania i istotnie wydłuża cały proces. Po drugie, przez tę przerwę można zająć się czymś innym bez wracania do potrawy. Jeśli nie ma takiej przerwy, pomiń cały wiersz. Nie wpisuj `0 min`.
+- `porcje` określ konkretnie, np. „dla 2 osób” lub „4 pizze o średnicy ok. 26 cm”. Dopasuj wydajność do ilości składników i sposobu podziału w krokach.
+- `region` określa kuchnię, np. „Kuchnia włoska”, „Kuchnia meksykańska” lub „Tex-Mex”.
+- `rodzaj_posilku` to osobna kategoria, np. „Danie główne”, „Dodatek”, „Deser” lub „Napój”. Używaj spójnych nazw w całym zbiorze.
 
 ### Jak szacować czas
 
@@ -25,8 +27,8 @@ Po tytule podaj pola w kolejności z szablonu, każde w osobnym wierszu. Tylko `
 
 Wzoruj się na [fajitas](przepisy/fajitas/przepis.md) i [spaghetti](przepisy/spaghetti-al-pomodoro/przepis.md). Po lewej stronie nagłówka są tytuł, kategorie, czasy, porcje i drukowanie. Po prawej jest jedna ilustracja. Na telefonie mała grafika pozostaje obok tytułu, a informacje poniżej mogą zająć całą szerokość.
 
-- Zapisz obraz obok `przepis.md`. Pierwszy akapit po polach nagłówka ma zawierać wyłącznie obraz, np. `![Pomidory z bazylią](pomidory.svg)`. Oddziel go pustymi wierszami. Komentarze i wstęp umieść dopiero po nim.
-- W HTML obraz musi być bezpośrednim dzieckiem `.recipe-header` obok bloku z tytułem. Zachowaj proporcje. Duży obraz między nagłówkiem a składnikami lub metadane widoczne jako surowy tekst oznaczają błąd. Sprawdź wtedy nazwy pól i wersję generatora w działającym podglądzie.
+- Zapisz główną ilustrację obok `przepis.md`. W nagłówku YAML pod `ilustracja` wpisz z wcięciem dwóch spacji `plik` (sama nazwa z rozszerzeniem) i `opis` (tekst alternatywny). Nie powtarzaj ilustracji w treści. Dodatkowe zdjęcia umieszczaj w Markdownie przy odpowiednich krokach.
+- W HTML obraz musi być bezpośrednim dzieckiem `.recipe-header` obok bloku z tytułem. Zachowaj proporcje. Powtórzona ilustracja główna lub metadane widoczne jako surowy tekst oznaczają błąd. Sprawdź wtedy nazwy pól i wersję generatora w działającym podglądzie.
 
 ## Składniki i kroki
 

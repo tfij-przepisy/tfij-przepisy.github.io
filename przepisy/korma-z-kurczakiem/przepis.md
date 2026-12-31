@@ -1,12 +1,15 @@
+---
+region: Kuchnia indyjska
+rodzaj_posilku: Danie główne
+czas_przygotowania: ok. 55 min
+czas_oczekiwania: 1–2 h (marynowanie)
+porcje: dla 4 osób
+ilustracja:
+  plik: korma.svg
+  opis: Korma w jasnym sosie orzechowym z rumianą cebulą i pistacjami
+---
+
 # Korma z kurczakiem
-
-Czas przygotowania: ok. 55 min  
-Czas oczekiwania: 1–2 h (marynowanie)  
-Porcje: dla 4 osób  
-Region: Kuchnia indyjska  
-Rodzaj posiłku: Danie główne
-
-![Korma w jasnym sosie orzechowym z rumianą cebulą i pistacjami](korma.svg)
 
 ## Składniki
 

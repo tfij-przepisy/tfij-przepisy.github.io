@@ -1,12 +1,15 @@
+---
+region: Kuchnia włoska
+rodzaj_posilku: Dodatek
+czas_przygotowania: ok. 25 min
+czas_oczekiwania: ok. 30 min (studzenie sosu)
+porcje: dla 2 osób
+ilustracja:
+  plik: ilustracja.svg
+  opis: Opis ilustracji dania
+---
+
 # Nazwa dania
-
-Czas przygotowania: ok. 25 min  
-Czas oczekiwania: ok. 30 min (studzenie sosu)  
-Porcje: dla 2 osób  
-Region: Kuchnia włoska  
-Rodzaj posiłku: Dodatek
-
-![Opis ilustracji dania](ilustracja.svg)
 
 ## Składniki
 

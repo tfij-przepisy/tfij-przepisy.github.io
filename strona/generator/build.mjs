@@ -2,17 +2,11 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync, cpSync } f
 import { extname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { marked } from 'marked'
+import { parseRecipe } from './metadane.mjs'
 
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const icon = name => `<svg class="icon" aria-hidden="true"><use href="ikony.svg#${name}"/></svg>`
-
-function servings(value) {
-  if (!/^\d+$/.test(value)) return value
-  const n = Number(value)
-  if (n === 1) return '1 porcja'
-  return value + (/[234]$/.test(value) && !/1.$/.test(value) ? ' porcje' : ' porcji')
-}
 
 export const imageTypes = {
   '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
@@ -22,12 +16,24 @@ export const imageTypes = {
 const recipeUrl = slug => 'przepis-' + encodeURIComponent(slug) + '.html'
 
 export function recipe(slug, source, images = new Set(), sources) {
-  const tokens = marked.lexer(source.trim()).filter(t => t.type !== 'space')
+  const file = `przepisy/${slug}/przepis.md`
+  const { metadata, markdown } = parseRecipe(file, source)
+  const tokens = marked.lexer(markdown).filter(t => t.type !== 'space')
   const heading = tokens.shift()
   if (heading?.type !== 'heading' || heading.depth !== 1)
-    throw new Error(`${slug}/przepis.md — zacznij plik od „# Nazwa dania”.`)
+    throw new Error(`${file} — po nagłówku YAML podaj tytuł w formie „# Nazwa dania”.`)
 
   // HTML leży w katalogu głównym strony, a obrazki obok źródła przepisu.
+  const imageUrl = name => `przepisy/${encodeURIComponent(slug)}/${encodeURIComponent(name)}`
+  const { plik, opis } = metadata.ilustracja
+  if (/[\\/]/.test(plik))
+    throw new Error(`${file} — w polu „ilustracja.plik” podaj samą nazwę pliku bez ścieżki.`)
+  if (!imageTypes[extname(plik).toLowerCase()])
+    throw new Error(`${file} — nieobsługiwany format pliku „${plik}” w polu „ilustracja.plik”.`)
+  if (!images.has(plik))
+    throw new Error(`${file} — brak pliku „${plik}” z pola „ilustracja.plik” w katalogu przepisu.`)
+  const drawing = `<img src="${imageUrl(plik)}" alt="${escape(opis)}">`
+
   marked.walkTokens(tokens, token => {
     if (token.type !== 'image' && token.type !== 'link') return
     const target = token.type === 'link' && /^\.\.\/([^/]+)\/przepis\.md$/.exec(token.href)
@@ -38,34 +44,15 @@ export function recipe(slug, source, images = new Set(), sources) {
       return
     }
     const name = token.href.replace(/^\.\//, '')
-    if (images.has(name)) token.href = `przepisy/${encodeURIComponent(slug)}/${encodeURIComponent(name)}`
+    if (images.has(name)) token.href = imageUrl(name)
   })
 
-  const meta = []
-  const categories = []
-  while (tokens[0]?.type === 'paragraph') {
-    const lines = tokens[0].text.split('\n').map(line =>
-      /^(Czas|Czas przygotowania|Czas oczekiwania|Porcje|Region|Rodzaj posiłku):\s*(.+)$/i.exec(line.trim()))
-    if (lines.some(match => !match)) break
-    for (const [, label, value] of lines) {
-      const field = label.toLowerCase()
-      if (field === 'czas oczekiwania' && /^0\s*min$/i.test(value)) continue
-      if (field === 'region' || field === 'rodzaj posiłku') {
-        categories.push(escape(value))
-      } else if (field === 'porcje') {
-        meta.push(`<span>${icon('porcje')}${escape(servings(value))}</span>`)
-      } else {
-        const prefix = field === 'czas przygotowania' ? 'Przygotowanie ' :
-          field === 'czas oczekiwania' ? 'Oczekiwanie ' : ''
-        meta.push(`<span>${icon('czas')}${prefix}${escape(value)}</span>`)
-      }
-    }
-    tokens.shift()
-  }
+  const { region, rodzaj_posilku, czas_przygotowania, czas_oczekiwania, porcje } = metadata
+  const categoryLine = `<p class="categories">${escape(region)} · ${escape(rodzaj_posilku)}</p>`
+  const meta = [`<span>${icon('czas')}Przygotowanie ${escape(czas_przygotowania)}</span>`]
+  if (czas_oczekiwania) meta.push(`<span>${icon('czas')}Oczekiwanie ${escape(czas_oczekiwania)}</span>`)
+  meta.push(`<span>${icon('porcje')}${escape(porcje)}</span>`)
 
-  const first = tokens[0]
-  const drawing = first?.type === 'paragraph' && first.tokens.length === 1 && first.tokens[0].type === 'image'
-    ? marked.Parser.parseInline(tokens.shift().tokens) : ''
   const intro = []
   const sections = []
   for (const token of tokens) {
@@ -88,7 +75,6 @@ export function recipe(slug, source, images = new Set(), sources) {
     </section>`
   }).join('\n')
 
-  const categoryLine = categories.length ? `<p class="categories">${categories.join(' · ')}</p>` : ''
   return {
     title: heading.text,
     url: recipeUrl(slug),
@@ -112,7 +98,7 @@ export function recipe(slug, source, images = new Set(), sources) {
 function recipeIndex(recipes) {
   const items = recipes.map(r => `<li>
     <a href="${r.url}">
-      <span class="thumbnail" aria-hidden="true">${r.drawing || icon('zakladka')}</span>
+      <span class="thumbnail" aria-hidden="true">${r.drawing}</span>
       <div><h2>${escape(r.title)}</h2>${r.categoryLine}</div>
       ${icon('strzalka')}
     </a>

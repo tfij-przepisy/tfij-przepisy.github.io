@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { book, recipe } from './build.mjs'
+import { parseRecipe } from './metadane.mjs'
 
 function collection(t) {
   const dir = mkdtempSync(join(tmpdir(), 'przepisy-'))
@@ -11,9 +12,24 @@ function collection(t) {
   return dir
 }
 
+const header = `---
+region: Kuchnia polska
+rodzaj_posilku: Danie główne
+czas_przygotowania: 25 min
+porcje: dla 2 osób
+ilustracja:
+  plik: rysunek.svg
+  opis: Rysunek
+---
+
+`
+
+const testImages = new Set(['rysunek.svg'])
+
 function addRecipe(dir, slug, content) {
   mkdirSync(join(dir, slug))
-  writeFileSync(join(dir, slug, 'przepis.md'), content)
+  writeFileSync(join(dir, slug, 'przepis.md'), header + content)
+  writeFileSync(join(dir, slug, 'rysunek.svg'), slug)
 }
 
 test('szablon wyświetla oba czasy, porcje, kategorie, ilustrację i wskazówkę w kroku', () => {
@@ -28,16 +44,50 @@ test('szablon wyświetla oba czasy, porcje, kategorie, ilustrację i wskazówkę
   assert.match(html, /<li>Posiekaj [^<]+<blockquote>[\s\S]*<\/blockquote>\s*<\/li>\s*<li>Dodaj/)
 })
 
-test('brak oczekiwania i starszy zapis 0 min pomijają całe pole wraz z ikoną', () => {
-  const source = readFileSync('przepisy/szablon.md', 'utf8')
-  const withoutWait = source.replace(/^Czas oczekiwania:.*\n/m, '')
-  const legacy = source.replace(/^Czas oczekiwania:.*$/m, 'Czas oczekiwania: 0 min  ')
-  const { html } = recipe('test', withoutWait)
-  assert.equal(recipe('test', legacy).html, html)
-  assert.doesNotMatch(html, /oczekiwan/i)
+test('kolejność pól YAML i końce wierszy nie wpływają na HTML', () => {
+  const source = header + '# Danie'
+  const reordered = source.replace('region: Kuchnia polska\n', '')
+    .replace('porcje:', 'region: Kuchnia polska\nporcje:').replaceAll('\n', '\r\n')
+  const { html } = recipe('test', source, testImages)
+  assert.equal(recipe('test', reordered, testImages).html, html)
+  assert.match(html, /Kuchnia polska · Danie główne/)
+  assert.doesNotMatch(html, /oczekiwan|region:|rodzaj_posilku/)
   assert.equal(html.match(/ikony\.svg#czas/g).length, 1)
-  assert.match(html, /Przygotowanie ok\. 25 min/)
-  assert.match(html, /dla 2 osób/)
+})
+
+test('generator odrzuca brak nagłówka, błędny YAML i brak tytułu po nagłówku', () => {
+  assert.throws(() => recipe('stary', '# Danie\n\nCzas: 30 min'), /stary\/przepis\.md .*YAML/)
+  assert.throws(() => recipe('test', '---\nregion: Tex-Mex\n# Danie'), /Zamknij nagłówek/)
+  assert.throws(() => recipe('test', '---\n- lista\n---\n# Danie'), /nazwy pól/)
+  assert.throws(() => recipe('test', '---\nregion: [\n---\n# Danie'), /Błąd składni YAML.*region/)
+  assert.throws(() => recipe('test', header + 'Bez tytułu'), /test\/przepis\.md .*tytuł/)
+})
+
+test('każde wymagane pole musi wystąpić dokładnie raz', () => {
+  for (const field of ['region', 'rodzaj_posilku', 'czas_przygotowania', 'porcje']) {
+    const line = header.split('\n').find(line => line.startsWith(field + ':'))
+    assert.throws(() => recipe('test', header.replace(line, '') + '# Danie'),
+      new RegExp(`Brak wymaganego pola „${field}”`))
+    assert.throws(() => recipe('test', header.replace(line, line + '\n' + line) + '# Danie'),
+      new RegExp(`Powtórzone pole .*${field}`))
+  }
+})
+
+test('błędy metadanych wskazują przepis i wadliwe pole', () => {
+  for (const [before, after, field] of [
+    ['region:', 'regoin:', 'regoin'],
+    ['Kuchnia polska', 'Kuchnia polksa', 'region'],
+    ['Danie główne', 'Danie głowne', 'rodzaj_posilku'],
+    ['25 min', '', 'czas_przygotowania'],
+    ['dla 2 osób', '"   "', 'porcje'],
+    ['dla 2 osób', '2', 'porcje'],
+    ['dla 2 osób', '[dla 2 osób]', 'porcje'],
+    ['porcje:', 'czas_oczekiwania: false\nporcje:', 'czas_oczekiwania'],
+    ['porcje:', 'czas_oczekiwania: 0 min (studzenie)\nporcje:', 'czas_oczekiwania']
+  ]) {
+    assert.throws(() => recipe('zupa', header.replace(before, after) + '# Zupa'),
+      new RegExp(`przepisy/zupa/przepis[.]md .*„${field}”`))
+  }
 })
 
 test('każdy przepis w zbiorze ma pełny nagłówek, lokalną grafikę i obie listy', () => {
@@ -47,9 +97,9 @@ test('każdy przepis w zbiorze ma pełny nagłówek, lokalną grafikę i obie li
     const header = html.match(/<header class="recipe-header">([\s\S]*?)<\/header>/)[1]
     assert.match(header, /Przygotowanie \S/, file)
     const slug = file.slice('przepis-'.length, -'.html'.length)
-    const source = readFileSync(join('przepisy', slug, 'przepis.md'), 'utf8')
-    assert.doesNotMatch(source, /^Czas oczekiwania:\s*0\s*min\b/im, file)
-    assert.equal(/Oczekiwanie \S/.test(header), /^Czas oczekiwania:/m.test(source), file)
+    const path = join('przepisy', slug, 'przepis.md')
+    const { metadata } = parseRecipe(path, readFileSync(path, 'utf8'))
+    assert.equal(/Oczekiwanie \S/.test(header), Boolean(metadata.czas_oczekiwania), file)
     assert.match(header, /#porcje"\/><\/svg>\S/, file)
     assert.match(header, /class="categories">[^<]+ · [^<]+<\/p>/, file)
     const image = header.match(/<\/div>\s*<img src="([^"]+)" alt="[^"]+"[^>]*>\s*$/)
@@ -100,17 +150,12 @@ test('dodatki ze składników mają bezpośrednie linki w krokach', () => {
   }
 })
 
-test('starszy zapis czasu i liczby porcji nadal działa', () => {
-  const { html } = recipe('test', '# Danie\n\nCzas: 30 min  \nPorcje: 2')
-  assert.match(html, /30 min/)
-  assert.match(html, /2 porcje/)
-})
-
-test('działa też zwykły Markdown bez metadanych i sekcji', () => {
-  const { html } = recipe('test', '# Sól & pieprz\n\nDodaj **do smaku**.')
+test('wartości YAML i tytuł są wyświetlane jako tekst', () => {
+  const source = header.replace('dla 2 osób', '"Porcje: <b>2</b>"') + '# Sól & pieprz\n\nDodaj **do smaku**.'
+  const { html } = recipe('test', source, testImages)
+  assert.match(html, /Porcje: &lt;b&gt;2&lt;\/b&gt;/)
   assert.match(html, /<h1>Sól &amp; pieprz<\/h1>/)
   assert.match(html, /Dodaj <strong>do smaku<\/strong>/)
-  assert.throws(() => recipe('brak', 'Bez tytułu'), /brak\/przepis\.md/)
 })
 
 test('linki do dodatku nie wstawiają jego treści, nawet w nagłówku i samodzielnym kroku', t => {
@@ -160,24 +205,61 @@ test('strona główna zawiera jeden alfabetyczny spis, a przepisy mają menu', t
   }
 })
 
-test('ilustracja i zdjęcia są przypisane do konkretnego przepisu', t => {
+test('ilustracja wymaga nazwy pliku i opisu tekstowego', () => {
+  const block = 'ilustracja:\n  plik: rysunek.svg\n  opis: Rysunek'
+  for (const [replacement, error] of [
+    ['', /Brak wymaganego pola „ilustracja”/],
+    ['ilustracja: rysunek.svg', /Pole „ilustracja”/],
+    ['ilustracja:\n  opis: Rysunek', /Brak wymaganego pola „ilustracja.plik”/],
+    ['ilustracja:\n  plik: rysunek.svg', /Brak wymaganego pola „ilustracja.opis”/],
+    [block.replace('Rysunek', '"  "'), /„ilustracja.opis”.*niepusty tekst/],
+    [block.replace('rysunek.svg', '42'), /„ilustracja.plik”.*niepusty tekst/],
+    [block.replace('opis:', 'alt:'), /Nieznane pole „ilustracja.alt”/],
+    [block + '\n  opis: Drugi', /Powtórzone pole .*opis/]
+  ]) {
+    assert.throws(() => parseRecipe('test', header.replace(block, replacement)), error)
+  }
+})
+
+test('generator wymaga obsługiwanej ilustracji z katalogu przepisu', t => {
+  const dir = collection(t)
+  addRecipe(dir, 'zupa', '# Zupa')
+  for (const [name, error] of [
+    ['brak.svg', /zupa\/przepis\.md .*brak pliku „brak.svg”/],
+    ['przepis.md', /nieobsługiwany format/],
+    ['../rysunek.svg', /bez ścieżki/],
+    ['..\\rysunek.svg', /bez ścieżki/],
+    ['https://example.org/rysunek.svg', /bez ścieżki/]
+  ]) {
+    writeFileSync(join(dir, 'zupa', 'przepis.md'), header.replace('rysunek.svg', name) + '# Zupa')
+    assert.throws(() => book(dir), error)
+  }
+})
+
+test('nazwa ilustracji trafia do adresu URL, a opis do atrybutu alt jako tekst', () => {
+  const source = header.replace('rysunek.svg', 'żurek 1.JPG').replace('Rysunek', 'Zupa "A" & <B>')
+  const { drawing } = recipe('test', source + '# Zupa', new Set(['żurek 1.JPG']))
+  assert.equal(drawing, '<img src="przepisy/test/%C5%BCurek%201.JPG" alt="Zupa &quot;A&quot; &amp; &lt;B&gt;">')
+})
+
+test('ilustracja pochodzi z YAML, a zdjęcia w Markdownie pozostają w treści', t => {
   const dir = collection(t)
   for (const slug of ['barszcz', 'żurek']) {
-    addRecipe(dir, slug, `# ${slug}\n\n![Rysunek](rysunek.svg)\n\n## Kroki\n\n![Krok](<./krok 1.jpg>)`)
-    writeFileSync(join(dir, slug, 'rysunek.svg'), slug)
+    addRecipe(dir, slug, `# ${slug}\n\n![Wstęp](foto.jpg)\n\n## Kroki\n\n![Krok](<./krok 1.jpg>)`)
+    writeFileSync(join(dir, slug, 'foto.jpg'), slug)
     writeFileSync(join(dir, slug, 'krok 1.jpg'), slug)
   }
-  addRecipe(dir, 'rosol', '# Rosół')
   const { pages, images } = book(dir)
-  assert.equal(images.size, 4)
-  assert.doesNotMatch(pages.get('przepis-rosol.html'), /przepisy\//)
+  assert.equal(images.size, 6)
   for (const slug of ['barszcz', 'żurek']) {
     const html = pages.get(`przepis-${slug}.html`)
     const prefix = 'przepisy/' + encodeURIComponent(slug)
-    assert.ok(html.includes(`src="${prefix}/rysunek.svg"`))
+    const [before, after] = html.split(/<\/header>\s*<p>/)
+    assert.ok(before.includes(`src="${prefix}/rysunek.svg"`))
     assert.ok(pages.get('index.html').includes(`src="${prefix}/rysunek.svg"`))
-    assert.ok(html.includes(`src="${prefix}/krok%201.jpg"`))
+    assert.ok(after.startsWith(`<img src="${prefix}/foto.jpg"`))
+    assert.ok(after.includes(`src="${prefix}/krok%201.jpg"`))
     assert.equal(readFileSync(images.get(`przepisy/${slug}/rysunek.svg`), 'utf8'), slug)
   }
-  assert.doesNotMatch(pages.get('index.html'), /krok%201.jpg/)
+  assert.doesNotMatch(pages.get('index.html'), /foto\.jpg|krok%201\.jpg/)
 })

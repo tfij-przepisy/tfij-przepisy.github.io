@@ -1,12 +1,15 @@
+---
+region: Kuchnia indyjska
+rodzaj_posilku: Danie główne
+czas_przygotowania: ok. 45 min (bez chlebków naan)
+czas_oczekiwania: 4–12 h (marynowanie)
+porcje: dla 4 osób
+ilustracja:
+  plik: butter-chicken.svg
+  opis: Kurczak w sosie śmietanowo-pomidorowym z nerkowcami i kolendrą
+---
+
 # Butter chicken
-
-Czas przygotowania: ok. 45 min (bez chlebków naan)  
-Czas oczekiwania: 4–12 h (marynowanie)  
-Porcje: dla 4 osób  
-Region: Kuchnia indyjska  
-Rodzaj posiłku: Danie główne
-
-![Kurczak w sosie śmietanowo-pomidorowym z nerkowcami i kolendrą](butter-chicken.svg)
 
 Kurczak w sosie śmietanowo-pomidorowym (murgh makhani).
 

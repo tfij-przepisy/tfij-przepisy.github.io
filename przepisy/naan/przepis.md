@@ -1,12 +1,15 @@
+---
+region: Kuchnia indyjska
+rodzaj_posilku: Dodatek
+czas_przygotowania: ok. 1 h 45 min
+czas_oczekiwania: 1–2 h (wyrastanie)
+porcje: 6 chlebków o średnicy ok. 25 cm dla 4 osób
+ilustracja:
+  plik: naan.svg
+  opis: Chlebki naan z rumianymi pęcherzami i roztopionym masłem
+---
+
 # Naan
-
-Czas przygotowania: ok. 1 h 45 min  
-Czas oczekiwania: 1–2 h (wyrastanie)  
-Porcje: 6 chlebków o średnicy ok. 25 cm dla 4 osób  
-Region: Kuchnia indyjska  
-Rodzaj posiłku: Dodatek
-
-![Chlebki naan z rumianymi pęcherzami i roztopionym masłem](naan.svg)
 
 ## Składniki
 

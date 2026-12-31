@@ -1,12 +1,15 @@
+---
+region: Kuchnia włoska
+rodzaj_posilku: Baza do dania
+czas_przygotowania: 20–25 min
+czas_oczekiwania: ok. 24 h (wyrastanie)
+porcje: 4 pizze o średnicy ok. 26 cm
+ilustracja:
+  plik: ciasto.svg
+  opis: Kula ciasta w glinianej misce i kłosy pszenicy
+---
+
 # Ciasto do pizzy
-
-Czas przygotowania: 20–25 min  
-Czas oczekiwania: ok. 24 h (wyrastanie)  
-Porcje: 4 pizze o średnicy ok. 26 cm  
-Region: Kuchnia włoska  
-Rodzaj posiłku: Baza do dania
-
-![Kula ciasta w glinianej misce i kłosy pszenicy](ciasto.svg)
 
 ## Składniki
 

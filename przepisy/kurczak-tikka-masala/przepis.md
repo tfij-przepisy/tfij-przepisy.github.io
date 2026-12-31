@@ -1,12 +1,15 @@
+---
+region: Kuchnia indyjska
+rodzaj_posilku: Danie główne
+czas_przygotowania: 50–60 min
+czas_oczekiwania: 1–2 h (marynowanie)
+porcje: dla 4 osób
+ilustracja:
+  plik: tikka.svg
+  opis: Kurczak tikka masala z kawałkami czerwonej i zielonej papryki oraz kolendrą
+---
+
 # Kurczak tikka masala
-
-Czas przygotowania: 50–60 min  
-Czas oczekiwania: 1–2 h (marynowanie)  
-Porcje: dla 4 osób  
-Region: Kuchnia indyjska  
-Rodzaj posiłku: Danie główne
-
-![Kurczak tikka masala z kawałkami czerwonej i zielonej papryki oraz kolendrą](tikka.svg)
 
 ## Składniki
 

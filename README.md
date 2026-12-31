@@ -37,9 +37,14 @@ Po zapisaniu zmian w Markdownie odśwież stronę w przeglądarce. Po zmianie ge
 ## Nowy przepis
 
 1. Utwórz katalog, np. `przepisy/pierogi-ruskie/`. Skopiuj do niego [przepisy/szablon.md](przepisy/szablon.md) pod nazwą `przepis.md`.
-2. Wpisz tytuł po `#` w pierwszym wierszu. Ten tytuł pojawi się w spisie i w menu. Nazwa katalogu decyduje o adresie przepisu.
-3. Uzupełnij pola pod tytułem. Podaj łączny czas przygotowania wraz z krótkimi przerwami. Czasy poszczególnych czynności wpisz w krokach. Wiersz `Czas oczekiwania` zostaw tylko wtedy, gdy dany etap istotnie wydłuża czas do podania i pozwala na dłużej odejść od potrawy bez doglądania jej, np. podczas wyrastania ciasta. Etapy równoległe licz tylko raz. Podaj wydajność, np. „dla 2 osób” albo „4 pizze o średnicy ok. 26 cm”. W polu `Region` wpisz kuchnię, a w polu `Rodzaj posiłku` kategorię taką jak „Deser” lub „Danie główne”.
-4. Zostaw pusty wiersz, wstaw ilustrację i uzupełnij obie listy zgodnie z [zasadami pisania przepisów](AGENTS.md). W krokach powtórz ilości z listy składników. Przy podziale składnika podaj, ile zużywasz za każdym razem.
+2. Uzupełnij nagłówek YAML na początku pliku, między dwiema liniami `---`. Zachowaj wcięcia z szablonu. Jeśli wartość zawiera dwukropek ze spacją lub znak `#`, ujmij ją w cudzysłów.
+   - Wybierz `region` i `rodzaj_posilku` ze [słowników kategorii](strona/generator/metadane.mjs). Gdy wprowadzasz nową kategorię, dodaj ją do odpowiedniej listy w tym pliku.
+   - W polu `czas_przygotowania` podaj łączny czas pracy wraz z krótkimi przerwami. Czasy poszczególnych czynności wpisz w krokach.
+   - Pole `czas_oczekiwania` zostaw tylko wtedy, gdy dany etap istotnie wydłuża czas do podania i pozwala na dłużej odejść od potrawy bez doglądania jej, np. podczas wyrastania ciasta. Etapy równoległe licz tylko raz. Jeśli nie ma takiej przerwy, usuń cały wiersz.
+   - W polu `porcje` podaj wydajność, np. „dla 2 osób” albo „4 pizze o średnicy ok. 26 cm”.
+   - Uzupełnij [dane ilustracji](#ilustracje-i-zdjęcia) w polu `ilustracja`.
+3. Pod nagłówkiem YAML wpisz tytuł po `#`. Ten tytuł pojawi się w spisie i w menu. Nazwa katalogu decyduje o adresie przepisu.
+4. Zostaw pusty wiersz po tytule i uzupełnij obie listy zgodnie z [zasadami pisania przepisów](AGENTS.md). W krokach powtórz ilości z listy składników. Przy podziale składnika podaj, ile zużywasz za każdym razem.
 5. Wskazówki są opcjonalne. Cytat z poradą do konkretnego kroku wstaw bezpośrednio pod nim, z wcięciem do poziomu tekstu kroku. Przykład znajdziesz w szablonie.
 6. Odśwież podgląd. Menu aktualizuje się automatycznie.
 
@@ -66,7 +71,15 @@ W [fajitas](przepisy/fajitas/przepis.md) każdy dodatek ma własny przepis. W sk
 
 ### Ilustracje i zdjęcia
 
-Zapisz obraz obok `przepis.md` i odwołaj się do niego po nazwie, np. `![Pomidory z bazylią](pomidory.svg)`. Umieść go w osobnym akapicie tuż po polach nagłówka, żeby pojawił się obok tytułu. Dodatkowe obrazy w dalszej części przepisu pozostaną w miejscu wstawienia.
+Zapisz główną ilustrację obok `przepis.md`. W nagłówku YAML podaj samą nazwę pliku z rozszerzeniem oraz krótki opis tego, co widać na obrazku.
+
+```yaml
+ilustracja:
+  plik: pomidory.svg
+  opis: Pomidory z bazylią
+```
+
+Generator użyje ilustracji obok tytułu i w spisie przepisów. Opis posłuży jako tekst alternatywny. Nie wstawiaj ponownie tej samej ilustracji pod tytułem. Dodatkowe zdjęcia wstawiaj w Markdownie, np. `![Wyrośnięte ciasto](ciasto.jpg)` przy odpowiednim kroku.
 
 Generator kopiuje z katalogu dania wszystkie obrazy SVG, JPG, JPEG, PNG, WebP, AVIF i GIF. Różne przepisy mogą mieć pliki o tej samej nazwie.
 
@@ -85,4 +98,4 @@ Strona i publiczne repozytorium są dostępne dla każdego. Strony zawierają pr
 
 ## Sprawdzenie generatora
 
-Po pierwszym podglądzie możesz uruchomić `yarn test` oraz `yarn build`. Jeśli korzystasz z Corepack, użyj `corepack yarn test` i `corepack yarn build`. Budowanie odtwarza katalog `dist/` od zera. Przepisy edytuj zawsze w `przepisy/`.
+Uruchom `yarn test` oraz `yarn build`. Oba polecenia sprawdzają nagłówki YAML wszystkich przepisów. Generator zgłosi błąd z nazwą pliku, jeśli brakuje wymaganego pola, pole jest puste, nieznane lub powtórzone albo kategoria nie występuje w słowniku. Jeśli korzystasz z Corepack, użyj `corepack yarn test` i `corepack yarn build`. Budowanie odtwarza katalog `dist/` od zera. Przepisy edytuj zawsze w `przepisy/`.
